@@ -30,9 +30,16 @@ A small USB Bluetooth adapter does the radio part.
 
 ## What you will need
 
-- An E-series BMW with **CIC HIGH** (the one with a hard disk and navigation). So far only one car and one more firmware version have been tested. Others may not work.
+- An E-series BMW with **CIC HIGH** (the one with a hard disk and navigation). Tested firmware is listed below. Others may not work.
 - A USB Bluetooth 5 adapter with a Realtek RTL8761B chip. We work with the TP-Link UB500 Plus and the ASUS USB-BT540.
 - For some functions, a coding change on the CIC.
+
+### Tested CIC firmware
+
+| Version | Where |
+|---|---|
+| K10482A | In a car |
+| M11431A (ECE, assembly number 9283417A) | Test setup on a PC only |
 
 CCC, CIC MID (Business), CHAMP and NBT are not supported.
 
@@ -81,9 +88,16 @@ Builds will not contain BMW firmware, map data or activation codes, and we will 
 
 ## Что понадобится
 
-- BMW E-серии с **CIC HIGH** (с жёстким диском и навигацией). Пока проверены одна машина и ещё одна версия прошивки. На других может не заработать.
+- BMW E-серии с **CIC HIGH** (с жёстким диском и навигацией). Проверенные прошивки указаны ниже. На других может не заработать.
 - USB-адаптер Bluetooth 5 на чипе Realtek RTL8761B. Мы работаем с TP-Link UB500 Plus и ASUS USB-BT540.
 - Для части функций — правка кодировки CIC.
+
+### Проверенные прошивки CIC
+
+| Версия | Где |
+|---|---|
+| K10482A | В машине |
+| M11431A (ECE, номер сборки 9283417A) | Только на стенде |
 
 CCC, CIC MID (Business), CHAMP и NBT не поддерживаются.
 
