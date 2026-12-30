@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Series CIC Plugins</title>
+<meta name="description" content="Bluetooth music with covers, split screen widgets, map styles and Android Auto for the BMW CIC HIGH, inside the stock interface and without a Combox.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f5f7;color:#1d2731;line-height:1.5;overflow-x:hidden}
+.page{max-width:1100px;margin:0 auto;padding:24px 16px 56px}
+html[lang=en] [data-l=ru],html[lang=ru] [data-l=en]{display:none!important}
+a{color:#1d4ed8}
+.hero{background:#111827;color:#f9fafb;border-radius:18px;padding:28px 24px;box-shadow:0 18px 40px rgba(17,24,39,.18)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.hero h1{margin:0 0 8px;font-size:34px;line-height:1.15}
+.hero p{margin:0;color:#cbd5e1;max-width:640px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{background:#1f2937;color:#e5e7eb;padding:8px 14px;border-radius:999px;font-size:14px}
+.meta .beta{background:#c2410c;color:#fff}
+.lang{display:flex;flex:none;border:1px solid #475569;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#cbd5e1;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#f9fafb;color:#111827}
+.get{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:600;background:#f9fafb;color:#111827}
+.btn.two{background:transparent;color:#f9fafb;border:1px solid #64748b}
+.btn small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.hero img{display:block;width:100%;height:auto;border-radius:12px;margin-top:22px}
+.card{margin-top:22px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 12px 28px rgba(15,23,42,.08)}
+h2{margin:0 0 12px;font-size:24px;color:#0f172a}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+.shots.maps{grid-template-columns:repeat(2,1fr)}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;background:#0b0f17}
+figcaption{margin-top:6px;font-size:14px;color:#475569}
+.warn{border-left:4px solid #c2410c;background:#fff7ed;border-radius:8px;padding:12px 14px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 8px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+td.s{white-space:nowrap;color:#64748b;text-align:right}
+ol,ul{margin:0 0 12px;padding-left:22px}li{margin:4px 0}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.car{background:#dcfce7;color:#166534}.lab{background:#e0e7ff;color:#3730a3}.pc{background:#f1f5f9;color:#475569}
+footer{margin-top:22px;font-size:14px;color:#64748b}
+@media(max-width:720px){.hero h1{font-size:27px}.shots{grid-template-columns:repeat(2,1fr)}.shots.maps{grid-template-columns:1fr}.top{flex-direction:column-reverse}td.s{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div class="top">
+    <div>
+      <h1>E-Series CIC Plugins</h1>
+      <p data-l="en">Bluetooth music with covers, split screen widgets, map styles and Android Auto for the BMW CIC HIGH. Inside the stock interface and without a Combox.</p>
+      <p data-l="ru">Музыка по Bluetooth с обложками, виджеты полиэкрана, стили карты и Android Auto для BMW CIC HIGH. В штатном интерфейсе и без Combox.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="ru" aria-pressed="false">Русский</button></div>
+  </div>
+  <div class="meta">
+    <span class="beta">0.9.8 beta</span>
+    <span>CIC HIGH</span><span>K10482A, M11431A</span>
+    <span data-l="en">Interface partly in Russian</span><span data-l="ru">Интерфейс частично русскоязычный</span>
+  </div>
+  <div class="get">
+    <a class="btn" href="releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip"><span data-l="en">Download 0.9.8 beta</span><span data-l="ru">Скачать 0.9.8 beta</span><small data-l="en">Everything in one, zip, 1.2 MB</small><small data-l="ru">Всё сразу, zip, 1.2 MB</small></a>
+    <a class="btn two" href="#packages"><span data-l="en">All packages</span><span data-l="ru">Все сборки</span><small data-l="en">Also the uninstall stick</small><small data-l="ru">И флешка удаления</small></a>
+  </div>
+  <img src="img/car.jpg" width="1200" height="609" data-alt-en="The CIC in our test car: stock music page at the left, our board computer at the right" data-alt-ru="CIC в нашей тестовой машине: слева штатная страница музыки, справа наш бортовой компьютер" alt="The CIC in our test car: stock music page at the left, our board computer at the right">
+</header>
+
+<section class="card">
+  <h2 data-l="en">In the split screen</h2><h2 data-l="ru">В полиэкране</h2>
+  <p data-l="en">The player and the board computer take the place of the stock views. Turn the knob for the next track or the next picture.</p>
+  <p data-l="ru">Плеер и бортовой компьютер встают на место штатных видов. Поворот ручки листает песни или экраны.</p>
+  <div class="shots"><figure data-l="en"><img src="img/player-en.png" width="442" height="480" loading="lazy" alt="Player with cover"><figcaption><span data-l="en">Player with cover</span><span data-l="ru">Плеер с обложкой</span></figcaption></figure><figure data-l="ru"><img src="img/player-ru.png" width="442" height="480" loading="lazy" alt="Плеер с обложкой"><figcaption><span data-l="en">Player with cover</span><span data-l="ru">Плеер с обложкой</span></figcaption></figure><figure data-l="en"><img src="img/board1-en.png" width="442" height="480" loading="lazy" alt="Board computer, everything at once"><figcaption><span data-l="en">Board computer, everything at once</span><span data-l="ru">Бортовой компьютер, всё сразу</span></figcaption></figure><figure data-l="ru"><img src="img/board1-ru.png" width="442" height="480" loading="lazy" alt="Бортовой компьютер, всё сразу"><figcaption><span data-l="en">Board computer, everything at once</span><span data-l="ru">Бортовой компьютер, всё сразу</span></figcaption></figure><figure data-l="en"><img src="img/board2-en.png" width="442" height="480" loading="lazy" alt="Large speed and gear"><figcaption><span data-l="en">Large speed and gear</span><span data-l="ru">Крупно скорость и передача</span></figcaption></figure><figure data-l="ru"><img src="img/board2-ru.png" width="442" height="480" loading="lazy" alt="Крупно скорость и передача"><figcaption><span data-l="en">Large speed and gear</span><span data-l="ru">Крупно скорость и передача</span></figcaption></figure><figure data-l="en"><img src="img/board3-en.png" width="442" height="480" loading="lazy" alt="Range, way, consumption"><figcaption><span data-l="en">Range, way, consumption</span><span data-l="ru">Запас хода, путь, расход</span></figcaption></figure><figure data-l="ru"><img src="img/board3-ru.png" width="442" height="480" loading="lazy" alt="Запас хода, путь, расход"><figcaption><span data-l="en">Range, way, consumption</span><span data-l="ru">Запас хода, путь, расход</span></figcaption></figure></div>
+</section>
+
+<section class="card">
+  <h2 data-l="en">Map styles</h2><h2 data-l="ru">Стили карты</h2>
+  <p data-l="en">New colours, street widths and signs for places on the stock map. Two looks, day and night, and always back to BMW. These pictures are previews made from our colour tables.</p>
+  <p data-l="ru">Новые цвета, ширина улиц и значки мест на штатной карте. Два стиля, день и ночь, и всегда можно вернуть вид BMW. Картинки ниже это предпросмотр по нашим таблицам цветов.</p>
+  <div class="shots maps"><figure><img src="img/map-yandex-day.jpg" width="555" height="415" loading="lazy" alt="Yandex-like, day"><figcaption><span data-l="en">Yandex-like, day</span><span data-l="ru">Yandex-like, день</span></figcaption></figure><figure><img src="img/map-yandex-night.jpg" width="555" height="415" loading="lazy" alt="Yandex-like, night"><figcaption><span data-l="en">Yandex-like, night</span><span data-l="ru">Yandex-like, ночь</span></figcaption></figure><figure><img src="img/map-google-day.jpg" width="555" height="415" loading="lazy" alt="Google-like, day"><figcaption><span data-l="en">Google-like, day</span><span data-l="ru">Google-like, день</span></figcaption></figure><figure><img src="img/map-google-night.jpg" width="555" height="415" loading="lazy" alt="Google-like, night"><figcaption><span data-l="en">Google-like, night</span><span data-l="ru">Google-like, ночь</span></figcaption></figure></div>
+</section>
+
+<section class="card">
+  <h2>Android Auto</h2>
+  <figure><img src="img/aa.jpg" width="1200" height="522" loading="lazy" data-alt-en="Android Auto on the screen of the CIC in our test car" data-alt-ru="Android Auto на экране CIC в нашей тестовой машине" alt="Android Auto on the screen of the CIC in our test car"><figcaption><span data-l="en">In our test car. Map and cover are blurred on purpose.</span><span data-l="ru">В нашей тестовой машине. Карта и обложка размыты специально.</span></figcaption></figure>
+  <p data-l="en" style="margin-top:12px">By cable, with the iDrive knob, music over the cable. The phone talks only to a head unit that has a certificate: you need your own certificate and key. They are not in the packages, and we do not help to get them.</p>
+  <p data-l="ru" style="margin-top:12px">По кабелю, с управлением ручкой iDrive, музыка идёт по кабелю. Телефон работает только с магнитолой, у которой есть сертификат: нужны свои сертификат и ключ. В сборках их нет, и с получением мы не помогаем.</p>
+</section>
+
+<section class="card" id="packages">
+  <h2 data-l="en">Packages, 0.9.8 beta</h2><h2 data-l="ru">Сборки, 0.9.8 beta</h2>
+  <p data-l="en">One package = one empty FAT32 stick. Most people need the first or the second, and the uninstall stick just in case.</p>
+  <p data-l="ru">Одна сборка = одна пустая флешка FAT32. Обычно нужна первая или вторая, и флешка удаления на всякий случай.</p>
+  <table><tbody><tr><td><a href="releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip">1-all</a></td><td><span data-l="en">Everything. Android Auto only with your own certificate</span><span data-l="ru">Всё сразу. Android Auto только со своим сертификатом</span></td><td class="s">1.2 MB</td></tr><tr><td><a href="releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip">2-without-android-auto</a></td><td><span data-l="en">Bluetooth, widgets, map styles, page &quot;Extras&quot;</span><span data-l="ru">Bluetooth, виджеты, стили карты, страница «Дополнения»</span></td><td class="s">1.0 MB</td></tr><tr><td><a href="releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip">3-android-auto-only</a></td><td><span data-l="en">Adds Android Auto. Needs 1 or 2 in the CIC first</span><span data-l="ru">Добавляет Android Auto. Сначала в CIC должна стоять 1 или 2</span></td><td class="s">168 KB</td></tr><tr><td><a href="releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip">4-diagnosis</a></td><td><span data-l="en">Reads units and faults of the car, installs nothing</span><span data-l="ru">Читает блоки и ошибки машины, ничего не устанавливает</span></td><td class="s">39 KB</td></tr><tr><td><a href="releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip">5-uninstall</a></td><td><span data-l="en">Takes out what you choose in a list</span><span data-l="ru">Удаляет то, что выбрано в списке</span></td><td class="s">30 KB</td></tr></tbody></table>
+  <p style="margin-top:12px"><a href="releases/0.9.8-beta/SHA256SUMS.txt"><span data-l="en">Checksums</span><span data-l="ru">Контрольные суммы</span></a></p>
+</section>
+
+<section class="card">
+  <h2 data-l="en">What you need</h2><h2 data-l="ru">Что понадобится</h2>
+  <ul data-l="en"><li>An E-series BMW with CIC HIGH (hard disk and navigation). Not for CCC, CIC MID, CHAMP or NBT.</li><li>Firmware K10482A (our test car) or M11431A (our test setup on a PC). Any other is not tested and at your own risk: the installer warns and waits 30 seconds for you to take the stick out.</li><li>A USB Bluetooth 5 adapter with the RTL8761B chip, for example TP-Link UB500 Plus or ASUS USB-BT540. With Android Auto at the same time also a USB hub.</li><li>Coding of the CIC: telephone type Combox, Bluetooth audio, USB audio, REMOTE_HMI. The exact names are in the README of each package.</li></ul>
+  <ul data-l="ru"><li>BMW E-серии с CIC HIGH (жёсткий диск и навигация). Не для CCC, CIC MID, CHAMP и NBT.</li><li>Прошивка K10482A (наша тестовая машина) или M11431A (стенд на ПК). Любая другая не проверена, на свой страх и риск: установщик предупредит и подождёт 30 секунд, чтобы можно было вынуть флешку.</li><li>USB-адаптер Bluetooth 5 на чипе RTL8761B, например TP-Link UB500 Plus или ASUS USB-BT540. Вместе с Android Auto нужен ещё USB-хаб.</li><li>Кодировка CIC: тип телефона Combox, звук Bluetooth, звук USB, REMOTE_HMI. Точные названия есть в README каждой сборки.</li></ul>
+</section>
+
+<section class="card">
+  <h2 data-l="en">Install</h2><h2 data-l="ru">Установка</h2>
+  <div class="warn" data-l="en">This is a beta. It changes files on the head unit, and in the worst case the head unit stops working. You do it at your own risk. Read the README in the package to the end first.</div>
+  <div class="warn" data-l="ru">Это бета. Она меняет файлы на головном устройстве, и в худшем случае оно перестанет работать. Всё на свой страх и риск. Сначала прочитай до конца README из сборки.</div>
+  <ol data-l="en"><li>Park, keep the engine running or connect a charger, in the open air.</li><li>Unpack the zip onto the empty stick.</li><li>Start the CIC <b>without</b> the stick and wait until the map is there.</li><li>Only now put the stick in. Wait for <b>DONE</b>, 10 minutes at the most.</li><li>Take the stick out, plug the Bluetooth adapter in, restart the CIC.</li></ol>
+  <ol data-l="ru"><li>Встать на месте, на открытом воздухе, мотор работает или подключена зарядка.</li><li>Распаковать архив на пустую флешку.</li><li>Включить CIC <b>без</b> флешки и дождаться карты.</li><li>Только теперь вставить флешку. Ждать <b>ГОТОВО</b>, самое большее 10 минут.</li><li>Вынуть флешку, вставить адаптер Bluetooth, перезапустить CIC.</li></ol>
+  <p data-l="en">To take it out: package 5 has a list, <code>UNINSTALL.TXT</code>. Every line without # is removed, a line with # stays.</p>
+  <p data-l="ru">Чтобы удалить: в сборке 5 лежит список <code>UNINSTALL.TXT</code>. Строка без # удаляется, строка с # остаётся.</p>
+</section>
+
+<section class="card">
+  <h2 data-l="en">What was tested</h2><h2 data-l="ru">Что проверено</h2>
+  <table><tbody><tr><td><span data-l="en">Bluetooth music (AAC), track names, covers, next and previous</span><span data-l="ru">Музыка по Bluetooth (AAC), названия, обложки, вперёд и назад</span></td><td><span class="tag car"><span data-l="en">In a car</span><span data-l="ru">В машине</span></span></td></tr><tr><td><span data-l="en">Player with cover and board computer in the split screen</span><span data-l="ru">Плеер с обложкой и бортовой компьютер в полиэкране</span></td><td><span class="tag car"><span data-l="en">In a car</span><span data-l="ru">В машине</span></span></td></tr><tr><td><span data-l="en">Page Extras, volume bar, values of the car</span><span data-l="ru">Страница &quot;Дополнения&quot;, полоска громкости, значения машины</span></td><td><span class="tag car"><span data-l="en">In a car</span><span data-l="ru">В машине</span></span></td></tr><tr><td><span data-l="en">Map styles, written into the file on the disk</span><span data-l="ru">Стили карты, запись в файл на диске</span></td><td><span class="tag car"><span data-l="en">In a car</span><span data-l="ru">В машине</span></span></td></tr><tr><td><span data-l="en">Android Auto by cable, started from a stick: picture, knob, music by cable without compression (Samsung S24+)</span><span data-l="ru">Android Auto по кабелю, запуск с флешки: картинка, ручка, музыка по кабелю без сжатия (Samsung S24+)</span></td><td><span class="tag car"><span data-l="en">In a car</span><span data-l="ru">В машине</span></span></td></tr><tr><td><span data-l="en">Diagnosis: reading of units and faults</span><span data-l="ru">Диагностика: чтение блоков и ошибок</span></td><td><span class="tag car"><span data-l="en">In a car</span><span data-l="ru">В машине</span></span></td></tr><tr><td><span data-l="en">Music from a USB stick, random order that is remembered</span><span data-l="ru">Музыка с флешки, запоминание случайного порядка</span></td><td><span class="tag lab"><span data-l="en">Test setup</span><span data-l="ru">Стенд</span></span></td></tr><tr><td><span data-l="en">Calls: partly, sound has faults</span><span data-l="ru">Звонки: частично, со звуком есть проблемы</span></td><td><span class="tag lab"><span data-l="en">Test setup</span><span data-l="ru">Стенд</span></span></td></tr><tr><td><span data-l="en">Android Auto installed on the disk of the CIC, speed told to the phone</span><span data-l="ru">Android Auto, установленный на диск CIC, передача скорости телефону</span></td><td><span class="tag pc"><span data-l="en">Test programs only</span><span data-l="ru">Только тесты</span></span></td></tr><tr><td><span data-l="en">First installation with one stick; uninstall stick with its list</span><span data-l="ru">Первая установка одной флешкой; флешка удаления со списком</span></td><td><span class="tag pc"><span data-l="en">Test programs only</span><span data-l="ru">Только тесты</span></span></td></tr><tr><td><span data-l="en">Player and board computer come by themselves, without a change of the screen</span><span data-l="ru">Плеер и бортовой компьютер появляются сами, без смены экрана</span></td><td><span class="tag pc"><span data-l="en">Test programs only</span><span data-l="ru">Только тесты</span></span></td></tr><tr><td><span data-l="en">Radio station in the player</span><span data-l="ru">Радиостанция в плеере</span></td><td><span class="tag pc"><span data-l="en">Test programs only</span><span data-l="ru">Только тесты</span></span></td></tr><tr><td><span data-l="en">Installation on a firmware that is not in the list</span><span data-l="ru">Установка на прошивку не из списка</span></td><td><span class="tag pc"><span data-l="en">Test programs only</span><span data-l="ru">Только тесты</span></span></td></tr><tr><td><span data-l="en">Clearing of faults</span><span data-l="ru">Стирание ошибок</span></td><td><span class="tag pc"><span data-l="en">Test programs only</span><span data-l="ru">Только тесты</span></span></td></tr></tbody></table>
+</section>
+
+<section class="card">
+  <h2 data-l="en">Work with us</h2><h2 data-l="ru">Сотрудничество</h2>
+  <p data-l="en">We are open to cooperation. We do not publish the source code, but if you would like to join in with code, <a href="https://github.com/Maseg535/eseries-cic-plugins-project/issues">write to us in Issues</a>. Reports from other cars help just as much.</p>
+  <p data-l="ru">Мы открыты для сотрудничества. Исходный код не публикуем, но если хочешь дружить с нами кодом, <a href="https://github.com/Maseg535/eseries-cic-plugins-project/issues">пиши в Issues</a>. Отчёты с других машин помогают не меньше.</p>
+</section>
+
+<section class="card">
+  <h2 data-l="en">Our other public projects</h2><h2 data-l="ru">Другие наши открытые проекты</h2>
+  <table><tbody><tr><td><a href="https://github.com/Maseg535/E90-and-e8x-DBC-mega-merge-project">E90-and-e8x-DBC-mega-merge-project</a></td><td><span data-l="en">DBC file with the CAN messages of E90, E8x and E9x, and a <a href="https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html">table to search in</a></span><span data-l="ru">DBC-файл с сообщениями CAN для E90, E8x и E9x и <a href="https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html">таблица с поиском</a></span></td></tr><tr><td><a href="https://github.com/Maseg535/c64x-emu">c64x-emu</a></td><td><span data-l="en">Simulator of the Texas Instruments C64x signal processor in C, with a model of the DM642</span><span data-l="ru">Симулятор сигнального процессора Texas Instruments C64x на C, с моделью DM642</span></td></tr><tr><td><a href="https://github.com/Maseg535/pico2w-btstack-spp-notes">pico2w-btstack-spp-notes</a></td><td><span data-l="en">Practical notes on Bluetooth Classic SPP with the Raspberry Pi Pico 2 W</span><span data-l="ru">Практические заметки о Bluetooth Classic SPP на Raspberry Pi Pico 2 W</span></td></tr></tbody></table>
+</section>
+
+<footer>
+  <p><a href="https://github.com/Maseg535/eseries-cic-plugins-project"><span data-l="en">This project on GitHub</span><span data-l="ru">Проект на GitHub</span></a></p>
+  <p data-l="en">A hobby project. It is not made, approved or supported by BMW, Google, Yandex or any other company named here. All names belong to their owners. Free for personal, non-commercial use.</p>
+  <p data-l="ru">Любительский проект. Он не создан, не одобрен и не поддерживается BMW, Google, Яндексом и другими названными компаниями. Все названия принадлежат их владельцам. Бесплатно для личного некоммерческого использования.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var h=document.documentElement,b=document.querySelectorAll('[data-set]');
+  function set(l){h.lang=l;b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===l)});
+    document.querySelectorAll('[data-alt-en]').forEach(function(i){i.alt=i.getAttribute('data-alt-'+l)})}
+  b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.set);try{localStorage.setItem('lang',x.dataset.set)}catch(e){}})});
+  var l;try{l=localStorage.getItem('lang')}catch(e){}
+  if(!l)l=(navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en';
+  set(l==='ru'?'ru':'en');
+})();
+</script>
+</body>
+</html>

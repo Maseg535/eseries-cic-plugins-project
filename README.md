@@ -6,7 +6,11 @@ Bluetooth music with covers, phone calls, split screen widgets, map styles and A
 >
 > **The interface is partly in Russian.** The page "Extras", the widgets and the Android Auto page speak English, Russian, Turkish, German and Spanish. Some messages, among them those of the diagnosis stick, are in Russian only.
 
+**[Page of the project with pictures](https://maseg535.github.io/eseries-cic-plugins-project/)** · **[Страничка с картинками](https://maseg535.github.io/eseries-cic-plugins-project/)**
+
 [Русская версия ниже](#по-русски)
+
+![Board computer in the split screen of the CIC in our test car](img/car.jpg)
 
 ## Download
 
@@ -84,6 +88,12 @@ MAP_STYLE
 ## Work with us
 
 We are open to cooperation. We do not publish the source code, but if you would like to join in with code, write to us: open an [issue](../../issues) and say what you would like to do. Reports from other cars help just as much: car and year, adapter, phone, what you did, what you saw. Look through logs before you post them, they can hold names and addresses of your devices.
+
+## Our other public projects
+
+- [E90-and-e8x-DBC-mega-merge-project](https://github.com/Maseg535/E90-and-e8x-DBC-mega-merge-project): DBC file with the CAN messages of E90, E8x and E9x, and a [table to search in](https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html)
+- [c64x-emu](https://github.com/Maseg535/c64x-emu): simulator of the Texas Instruments C64x signal processor in C, with a model of the DM642
+- [pico2w-btstack-spp-notes](https://github.com/Maseg535/pico2w-btstack-spp-notes): practical notes on Bluetooth Classic SPP with the Raspberry Pi Pico 2 W
 
 ## Please note
 
@@ -177,6 +187,12 @@ MAP_STYLE
 ## Сотрудничество
 
 Мы открыты для сотрудничества. Исходный код не публикуем, но если хочешь дружить с нами кодом, пиши: открой [issue](../../issues) и расскажи, чем хочешь заняться. Отчёты с других машин помогают не меньше: машина и год, адаптер, телефон, что делал, что увидел. Прежде чем выкладывать логи, просмотри их: там могут быть имена и адреса твоих устройств.
+
+## Другие наши открытые проекты
+
+- [E90-and-e8x-DBC-mega-merge-project](https://github.com/Maseg535/E90-and-e8x-DBC-mega-merge-project): DBC-файл с сообщениями CAN для E90, E8x и E9x и [таблица с поиском](https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html)
+- [c64x-emu](https://github.com/Maseg535/c64x-emu): симулятор сигнального процессора Texas Instruments C64x на C, с моделью DM642
+- [pico2w-btstack-spp-notes](https://github.com/Maseg535/pico2w-btstack-spp-notes): практические заметки о Bluetooth Classic SPP на Raspberry Pi Pico 2 W
 
 ## Важно
 
