@@ -91,6 +91,7 @@ We are open to cooperation. We do not publish the source code, but if you would 
 
 ## Our other public projects
 
+- [S3-based-ethernet-adapter-for-Harman-mmis](https://github.com/Maseg535/S3-based-ethernet-adapter-for-Harman-mmis): USB network adapter for the CIC on an ESP32-S3, with Wi-Fi and a console over Bluetooth LE. Firmware files, experimental
 - [E90-and-e8x-DBC-mega-merge-project](https://github.com/Maseg535/E90-and-e8x-DBC-mega-merge-project): DBC file with the CAN messages of E90, E8x and E9x, and a [table to search in](https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html)
 - [c64x-emu](https://github.com/Maseg535/c64x-emu): simulator of the Texas Instruments C64x signal processor in C, with a model of the DM642
 - [pico2w-btstack-spp-notes](https://github.com/Maseg535/pico2w-btstack-spp-notes): practical notes on Bluetooth Classic SPP with the Raspberry Pi Pico 2 W
@@ -190,6 +191,7 @@ MAP_STYLE
 
 ## Другие наши открытые проекты
 
+- [S3-based-ethernet-adapter-for-Harman-mmis](https://github.com/Maseg535/S3-based-ethernet-adapter-for-Harman-mmis): USB-адаптер сети для CIC на ESP32-S3, с Wi-Fi и консолью по Bluetooth LE. Готовые прошивки, эксперимент
 - [E90-and-e8x-DBC-mega-merge-project](https://github.com/Maseg535/E90-and-e8x-DBC-mega-merge-project): DBC-файл с сообщениями CAN для E90, E8x и E9x и [таблица с поиском](https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html)
 - [c64x-emu](https://github.com/Maseg535/c64x-emu): симулятор сигнального процессора Texas Instruments C64x на C, с моделью DM642
 - [pico2w-btstack-spp-notes](https://github.com/Maseg535/pico2w-btstack-spp-notes): практические заметки о Bluetooth Classic SPP на Raspberry Pi Pico 2 W
