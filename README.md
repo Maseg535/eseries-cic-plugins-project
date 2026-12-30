@@ -105,6 +105,8 @@ This is a hobby project. It is not made, approved or supported by BMW, Google, Y
 
 The packages hold no BMW firmware, no map data, no activation codes and no Android Auto certificate, and we will not help to get them.
 
+Our Android Auto is not a version or a modification of [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) by josemalm32. We studied that project, thanks to its author. The two projects are not connected.
+
 ---
 
 # По-русски
@@ -207,3 +209,5 @@ MAP_STYLE
 Это любительский проект. Он не создан, не одобрен и не поддерживается BMW, Google, Яндексом и другими упомянутыми компаниями; все названия принадлежат их владельцам. Бесплатно для личного некоммерческого использования. Лицензии чужих частей лежат в папке `LICENCES` каждой сборки.
 
 В сборках нет прошивок BMW, данных карт, кодов активации и сертификата Android Auto, и с их получением мы не помогаем.
+
+Наш Android Auto не версия и не переделка [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) (josemalm32). Этот проект мы изучали, спасибо автору. Проекты между собой не связаны.
