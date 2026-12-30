@@ -24,7 +24,8 @@ Most people need 1 or 2, and 5 on a second stick just in case. Checksums: [SHA25
 
 ## What you need
 
-- An E-series BMW with **CIC HIGH** (hard disk and navigation), firmware **K10482A**. With any other version the installer stops before it changes anything. CCC, CIC MID, CHAMP and NBT are not supported.
+- An E-series BMW with **CIC HIGH** (hard disk and navigation). CCC, CIC MID, CHAMP and NBT are not supported.
+- Supported firmware: **K10482A** (our test car) and **M11431A** (Europe, only in our test setup on a PC). **Any other firmware is not tested and at your own risk:** the installer says so on the screen and waits 30 seconds. Take the stick out and nothing is changed, leave it in and it goes on. The split screen views and the map styles check the firmware themselves and stay off if they do not know it.
 - The car's USB socket connected to the CIC.
 - A USB Bluetooth 5 adapter with a Realtek RTL8761B chip. We use the TP-Link UB500 Plus and the ASUS USB-BT540.
 - For Android Auto: a cable. Adapter and phone at the same time need a USB hub.
@@ -75,6 +76,7 @@ MAP_STYLE
 | First installation with one stick; uninstall stick with its list | Test programs only, never on a CIC |
 | Player and board computer come by themselves, without a change of the screen | Test programs only, never on a CIC |
 | Radio station in the player | Test programs only, never on a CIC |
+| Installation on a firmware that is not in the list | Test programs only, never on a CIC |
 | Clearing of faults | Test programs only, never on a CIC |
 
 "Test setup" means a CIC running on a PC. It is useful, but it is not a car. We have one test car.
@@ -115,7 +117,8 @@ The packages hold no BMW firmware, no map data, no activation codes and no Andro
 
 ## Что понадобится
 
-- BMW E-серии с **CIC HIGH** (жёсткий диск и навигация), прошивка **K10482A**. На любой другой версии установщик остановится, ничего не изменив. CCC, CIC MID, CHAMP и NBT не поддерживаются.
+- BMW E-серии с **CIC HIGH** (жёсткий диск и навигация). CCC, CIC MID, CHAMP и NBT не поддерживаются.
+- Поддерживаются прошивки **K10482A** (наша тестовая машина) и **M11431A** (Европа, только на стенде). **Любая другая не проверена, всё на свой страх и риск:** установщик напишет об этом на экране и подождёт 30 секунд. Вынешь флешку, и ничего не изменится, оставишь, и установка пойдёт. Виды полиэкрана и стили карты сами проверяют прошивку и не включаются, если её не знают.
 - USB-разъём машины, подключённый к CIC.
 - USB-адаптер Bluetooth 5 на чипе Realtek RTL8761B. У нас TP-Link UB500 Plus и ASUS USB-BT540.
 - Для Android Auto: кабель. Чтобы адаптер и телефон работали вместе, нужен USB-хаб.
@@ -166,6 +169,7 @@ MAP_STYLE
 | Первая установка одной флешкой; флешка удаления со списком | Только тестовыми программами, на CIC не запускалось |
 | Плеер и бортовой компьютер появляются сами, без смены экрана | Только тестовыми программами, на CIC не запускалось |
 | Радиостанция в плеере | Только тестовыми программами, на CIC не запускалось |
+| Установка на прошивку не из списка | Только тестовыми программами, на CIC не запускалось |
 | Стирание ошибок | Только тестовыми программами, на CIC не запускалось |
 
 «Стенд» — это CIC, запущенный на ПК. Он полезен, но машину не заменяет. Тестовая машина у нас одна.
