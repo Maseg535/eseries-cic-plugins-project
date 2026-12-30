@@ -96,6 +96,8 @@ We are open to cooperation. We do not publish the source code, but if you would 
 
 [iDrive generations](https://maseg535.github.io/eseries-cic-plugins-project/idrive-versions/): which BMW head unit has which interface, ID1 to ID9, from the E65 to Panoramic iDrive, with a drawing of each menu.
 
+[Audio pages of the CIC](https://maseg535.github.io/eseries-cic-plugins-project/cic-audio-pages/): tree of the 301 radio and multimedia pages, what each is for and which coding belongs to it, with search.
+
 ## Our other public projects
 
 - [S3-based-ethernet-adapter-for-Harman-mmis](https://github.com/Maseg535/S3-based-ethernet-adapter-for-Harman-mmis): USB network adapter for the CIC on an ESP32-S3, with Wi-Fi and a console over Bluetooth LE. Firmware files, experimental
@@ -204,6 +206,8 @@ MAP_STYLE
 ## Справка
 
 [Поколения iDrive](https://maseg535.github.io/eseries-cic-plugins-project/idrive-versions/): у какого головного устройства BMW какой интерфейс, ID1–ID9, от E65 до Panoramic iDrive, со схемой каждого меню.
+
+[Аудиостраницы CIC](https://maseg535.github.io/eseries-cic-plugins-project/cic-audio-pages/): дерево из 301 страницы радио и мультимедиа, для чего каждая и какая кодировка к ней относится, с поиском.
 
 ## Другие наши открытые проекты
 
