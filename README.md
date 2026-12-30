@@ -32,7 +32,10 @@ Most people need 1 or 2, and 5 on a second stick just in case. Checksums: [SHA25
 - Supported firmware: **K10482A** (our test car) and **M11431A** (Europe, only in our test setup on a PC). **Any other firmware is not tested and at your own risk:** the installer says so on the screen and waits 30 seconds. Take the stick out and nothing is changed, leave it in and it goes on. The split screen views and the map styles check the firmware themselves and stay off if they do not know it.
 - The car's USB socket connected to the CIC.
 - A USB Bluetooth 5 adapter with a Realtek RTL8761B chip. We use the TP-Link UB500 Plus and the ASUS USB-BT540.
-- For Android Auto: a cable. Adapter and phone at the same time need a USB hub. [The hub we recommend](https://ty.gl/a1dk966kgervt) (Trendyol, a shop in Turkey): small, 3 ports, no cable, no power supply of its own. Similar ones are sold under many names, for example Alfais 4422. The USB socket of the CIC gives only about 500 mA for everything in the hub.
+- For Android Auto: a cable. Adapter and phone at the same time need a USB hub. [The hub we recommend](https://ty.gl/a1dk966kgervt) (Trendyol, a shop in Turkey): small, 3 ports, no cable, no power supply of its own. Similar ones are sold under many names, for example Alfais 4422. [One on Amazon](https://www.amazon.co.uk/dp/B0CJ2K8SWZ). The USB socket of the CIC gives only about 500 mA for everything in the hub.
+
+  <img src="img/usb-hub.svg" width="380" alt="Small USB hub with three ports">
+
 - Coding of the CIC: telephone type Combox, Bluetooth audio, USB audio, REMOTE_HMI. The exact names are in the `README_EN.txt` of each package. Save your old coding first.
 
 ## Install
@@ -132,7 +135,10 @@ The packages hold no BMW firmware, no map data, no activation codes and no Andro
 - Поддерживаются прошивки **K10482A** (наша тестовая машина) и **M11431A** (Европа, только на стенде). **Любая другая не проверена, всё на свой страх и риск:** установщик напишет об этом на экране и подождёт 30 секунд. Вынешь флешку, и ничего не изменится, оставишь, и установка пойдёт. Виды полиэкрана и стили карты сами проверяют прошивку и не включаются, если её не знают.
 - USB-разъём машины, подключённый к CIC.
 - USB-адаптер Bluetooth 5 на чипе Realtek RTL8761B. У нас TP-Link UB500 Plus и ASUS USB-BT540.
-- Для Android Auto: кабель. Чтобы адаптер и телефон работали вместе, нужен USB-хаб. [Хаб, который мы рекомендуем](https://ty.gl/a1dk966kgervt) (Trendyol, магазин в Турции): маленький, 3 порта, без кабеля и без своего питания. Похожие продаются под разными именами, например Alfais 4422. USB-разъём CIC даёт только около 500 мА на всё, что вставлено в хаб.
+- Для Android Auto: кабель. Чтобы адаптер и телефон работали вместе, нужен USB-хаб. [Хаб, который мы рекомендуем](https://ty.gl/a1dk966kgervt) (Trendyol, магазин в Турции): маленький, 3 порта, без кабеля и без своего питания. Похожие продаются под разными именами, например Alfais 4422. [Такой на Amazon](https://www.amazon.co.uk/dp/B0CJ2K8SWZ). USB-разъём CIC даёт только около 500 мА на всё, что вставлено в хаб.
+
+  <img src="img/usb-hub.svg" width="380" alt="Маленький USB-хаб на три порта">
+
 - Кодировка CIC: тип телефона Combox, звук Bluetooth, звук USB, REMOTE_HMI. Точные названия есть в `README_RU.txt` каждой сборки. Сначала сохрани старую кодировку.
 
 ## Установка
