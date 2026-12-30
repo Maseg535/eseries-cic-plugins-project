@@ -1,115 +1,181 @@
 # E-Series CIC Plugins
 
-Bluetooth music, phone calls, cover art and new map colours for the BMW CIC HIGH of the E series, **inside the stock interface and without a Combox**.
+Bluetooth music with covers, phone calls, split screen widgets, map styles and Android Auto for the BMW CIC HIGH of the E series, **inside the stock interface and without a Combox**.
 
-> **Deep alpha. There is nothing to download yet.** Test builds will appear here when they are ready. This repository holds no source code.
+> **Version 0.9.8, beta.** It changes files on your head unit. In the worst case the head unit stops working. You do it at your own risk.
+>
+> **The interface is partly in Russian.** The page "Extras", the widgets and the Android Auto page speak English, Russian, Turkish, German and Spanish. Some messages, among them those of the diagnosis stick, are in Russian only.
 
 [Русская версия ниже](#по-русски)
 
-## The idea
+## Download
 
-Many E-series cars with CIC left the factory without the Combox, so they have no Bluetooth music and no USB audio with covers. Our software runs on the CIC itself and speaks to it the way a Combox would. The CIC then shows its own menus, lists and buttons, and you use them with the iDrive controller as usual.
+One package = one empty FAT32 stick.
 
-A small USB Bluetooth adapter does the radio part.
-
-## What we are building
-
-| Feature | State |
+| Package | What it does |
 |---|---|
-| Bluetooth music (AAC, SBC) as a stock source, with track, time, next and previous | Works in a car |
-| Widget in the split screen with cover, title and progress, also for the CIC's own music collection | Works in a car |
-| Volume bar on the screen | Works in our test setup |
-| Map colours: two looks in the spirit of modern map apps, plus the stock look | Night look seen in a car; day look only in our test setup |
-| "Map look" page in the navigation menu | Works in a car, needs one coding change |
-| Phone: network, signal, calls | Partly works; call sound still has problems |
-| Music from a USB stick with folders, covers, search and random order | Works in our test setup |
-| Driving widget instead of the trip computer: large speed, gear and mode, temperatures, range | In development |
-| Contacts, messages | Planned |
+| [1-all](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip?raw=true) | Everything. Android Auto only with your own certificate, see below |
+| [2-without-android-auto](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip?raw=true) | Bluetooth, widgets, map styles, page "Extras" |
+| [3-android-auto-only](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip?raw=true) | Adds Android Auto. Needs 1 or 2 in the CIC first |
+| [4-diagnosis](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip?raw=true) | Reads units and faults of the car, installs nothing |
+| [5-uninstall](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip?raw=true) | Takes out what you choose in a list |
 
-"Test setup" means a CIC running on a PC. It is useful, but it is not a car.
+Most people need 1 or 2, and 5 on a second stick just in case. Checksums: [SHA256SUMS.txt](releases/0.9.8-beta/SHA256SUMS.txt).
 
-## What you will need
+## What you need
 
-- An E-series BMW with **CIC HIGH** (the one with a hard disk and navigation). Tested firmware is listed below. Others may not work.
-- A USB Bluetooth 5 adapter with a Realtek RTL8761B chip. We work with the TP-Link UB500 Plus and the ASUS USB-BT540.
-- For some functions, a coding change on the CIC.
+- An E-series BMW with **CIC HIGH** (hard disk and navigation), firmware **K10482A**. With any other version the installer stops before it changes anything. CCC, CIC MID, CHAMP and NBT are not supported.
+- The car's USB socket connected to the CIC.
+- A USB Bluetooth 5 adapter with a Realtek RTL8761B chip. We use the TP-Link UB500 Plus and the ASUS USB-BT540.
+- For Android Auto: a cable. Adapter and phone at the same time need a USB hub.
+- Coding of the CIC: telephone type Combox, Bluetooth audio, USB audio, REMOTE_HMI. The exact names are in the `README_EN.txt` of each package. Save your old coding first.
 
-### Tested CIC firmware
+## Install
 
-| Version | Where |
+Parked, engine running or a charger connected, in the open air. **Read `README_EN.txt` in the package to the end first.**
+
+1. Unpack the zip onto the empty stick, so that `copie_scr.sh` lies directly on the stick.
+2. Switch the CIC on **without** the stick and wait until the menu answers and the map is there.
+3. Put the stick in only now. Wait for **DONE** on the screen, usually 3 to 5 minutes, 10 at the most. Do not remove it before.
+4. Take the stick out, plug the Bluetooth adapter in, restart the CIC.
+5. Pair the phone with "BMW CIC".
+
+## Android Auto
+
+A phone talks only to a head unit that has a certificate. You need your own certificate and key as `HU.CRT` and `HU.KEY` on the stick, beside `copie_scr.sh`. **They are not in the package, and we do not help to get them.** Without them package 1 installs all the rest.
+
+The picture covers the parking distance display and a camera shown by the CIC. Try it only while parked.
+
+## Uninstall
+
+1. Unpack package 5 onto an empty stick.
+2. Open `UNINSTALL.TXT`. Every line without `#` is taken out. Put `#` in front of what you want to **keep**. If you change nothing, everything goes.
+3. Put the stick into the started CIC, wait for **REMOVED**, restart the CIC.
+
+```
+ANDROID_AUTO
+BLUETOOTH
+#WIDGETS          <- stays
+MAP_STYLE
+```
+
+## What was tested
+
+| What | Where |
 |---|---|
-| K10482A | In a car |
-| M11431A (ECE, assembly number 9283417A) | Test setup on a PC only |
+| Bluetooth music (AAC), track names, covers, next and previous | In a car |
+| Player with cover and board computer in the split screen | In a car |
+| Page Extras, volume bar, values of the car | In a car |
+| Map styles, written into the file on the disk | In a car |
+| Android Auto by cable, started from a stick: picture, knob, music by cable without compression (Samsung S24+) | In a car |
+| Diagnosis: reading of units and faults | In a car |
+| Music from a USB stick, random order that is remembered | Test setup only |
+| Calls: partly, sound has faults | Test setup only |
+| Android Auto installed on the disk of the CIC, speed told to the phone | Test programs only, never on a CIC |
+| First installation with one stick; uninstall stick with its list | Test programs only, never on a CIC |
+| Player and board computer come by themselves, without a change of the screen | Test programs only, never on a CIC |
+| Radio station in the player | Test programs only, never on a CIC |
+| Clearing of faults | Test programs only, never on a CIC |
 
-CCC, CIC MID (Business), CHAMP and NBT are not supported.
+"Test setup" means a CIC running on a PC. It is useful, but it is not a car. We have one test car.
 
-## How we go about it
+## Work with us
 
-- The stock interface stays. No foreign launcher over it.
-- No soldering and no home-made hardware.
-- Map files and the firmware's own programs are not replaced. Colours are changed only in memory.
-- Every test build will come with a way back to stock, checksums, and a plain list of what was tested in a car and what was not.
+We are open to cooperation. We do not publish the source code, but if you would like to join in with code, write to us: open an [issue](../../issues) and say what you would like to do. Reports from other cars help just as much: car and year, adapter, phone, what you did, what you saw. Look through logs before you post them, they can hold names and addresses of your devices.
 
 ## Please note
 
-This is a hobby project. It is not made, approved or supported by BMW or by any other company named here; all names belong to their owners. Changing the software of a head unit can leave it unusable. You do it at your own risk. Set everything up while parked.
+This is a hobby project. It is not made, approved or supported by BMW, Google, Yandex or any other company named here; all names belong to their owners. Free for personal, non-commercial use. The licences of the parts of others are in the folder `LICENCES` of each package.
 
-Builds will not contain BMW firmware, map data or activation codes, and we will not help to get them.
+The packages hold no BMW firmware, no map data, no activation codes and no Android Auto certificate, and we will not help to get them.
 
 ---
 
 # По-русски
 
-Музыка по Bluetooth, звонки, обложки и новые цвета карты для BMW CIC HIGH E-серии. **В штатном интерфейсе и без Combox.**
+Музыка по Bluetooth с обложками, звонки, виджеты полиэкрана, стили карты и Android Auto для BMW CIC HIGH E-серии. **В штатном интерфейсе и без Combox.**
 
-> **Глубокая альфа. Скачивать пока нечего.** Тестовые сборки появятся здесь, когда будут готовы. Исходного кода в этом репозитории нет.
+> **Версия 0.9.8, бета.** Она меняет файлы на головном устройстве. В худшем случае оно перестанет работать. Всё на свой страх и риск.
+>
+> **Интерфейс частично русскоязычный.** Страница «Дополнения», виджеты и страница Android Auto есть на русском, английском, турецком, немецком и испанском. Часть сообщений, в том числе надписи диагностики, только на русском.
 
-## Идея
+## Скачать
 
-Многие машины E-серии с CIC вышли с завода без Combox, поэтому в них нет музыки по Bluetooth и USB-музыки с обложками. Наша программа работает на самом CIC и общается с ним так, как это делал бы Combox. CIC показывает свои обычные меню, списки и кнопки, управление остаётся на iDrive.
+Одна сборка = одна пустая флешка FAT32.
 
-За радиочасть отвечает маленький USB-адаптер Bluetooth.
-
-## Что делаем
-
-| Функция | Состояние |
+| Сборка | Что делает |
 |---|---|
-| Музыка по Bluetooth (AAC, SBC) как штатный источник: трек, время, вперёд и назад | Работает в машине |
-| Виджет на разделённом экране: обложка, название, ход трека. Также для музыкальной коллекции самого CIC | Работает в машине |
-| Полоска громкости на экране | Работает на стенде |
-| Цвета карты: два вида в духе современных карт и штатный | Ночной вид проверен в машине, дневной только на стенде |
-| Страница «Вид карты» в меню навигации | Работает в машине, нужна одна правка кодировки |
-| Телефон: сеть, сигнал, звонки | Работает частично, со звуком звонка ещё есть проблемы |
-| Музыка с флешки: папки, обложки, поиск, случайный порядок | Работает на стенде |
-| Виджет езды вместо бортового компьютера: крупная скорость, передача и режим, температуры, запас хода | В разработке |
-| Контакты, сообщения | В планах |
+| [1-all](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip?raw=true) | Всё сразу. Android Auto только со своим сертификатом, об этом ниже |
+| [2-without-android-auto](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip?raw=true) | Bluetooth, виджеты, стили карты, страница «Дополнения» |
+| [3-android-auto-only](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip?raw=true) | Добавляет Android Auto. Сначала в CIC должна стоять 1 или 2 |
+| [4-diagnosis](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip?raw=true) | Читает блоки и ошибки машины, ничего не устанавливает |
+| [5-uninstall](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip?raw=true) | Удаляет то, что выбрано в списке |
 
-«Стенд» — это CIC, запущенный на ПК. Он полезен, но машину не заменяет.
+Обычно нужна 1 или 2, и ещё 5 на второй флешке, на всякий случай. Контрольные суммы: [SHA256SUMS.txt](releases/0.9.8-beta/SHA256SUMS.txt).
 
 ## Что понадобится
 
-- BMW E-серии с **CIC HIGH** (с жёстким диском и навигацией). Проверенные прошивки указаны ниже. На других может не заработать.
-- USB-адаптер Bluetooth 5 на чипе Realtek RTL8761B. Мы работаем с TP-Link UB500 Plus и ASUS USB-BT540.
-- Для части функций — правка кодировки CIC.
+- BMW E-серии с **CIC HIGH** (жёсткий диск и навигация), прошивка **K10482A**. На любой другой версии установщик остановится, ничего не изменив. CCC, CIC MID, CHAMP и NBT не поддерживаются.
+- USB-разъём машины, подключённый к CIC.
+- USB-адаптер Bluetooth 5 на чипе Realtek RTL8761B. У нас TP-Link UB500 Plus и ASUS USB-BT540.
+- Для Android Auto: кабель. Чтобы адаптер и телефон работали вместе, нужен USB-хаб.
+- Кодировка CIC: тип телефона Combox, звук Bluetooth, звук USB, REMOTE_HMI. Точные названия есть в `README_RU.txt` каждой сборки. Сначала сохрани старую кодировку.
 
-### Проверенные прошивки CIC
+## Установка
 
-| Версия | Где |
+Стоя на месте, с работающим мотором или зарядкой, на открытом воздухе. **Сначала прочитай до конца `README_RU.txt` из сборки.**
+
+1. Распаковать архив на пустую флешку так, чтобы `copie_scr.sh` лежал прямо на ней.
+2. Включить CIC **без** флешки и дождаться, пока меню отвечает и видна карта.
+3. Только теперь вставить флешку. Ждать на экране **ГОТОВО**, обычно 3–5 минут, самое большее 10. До этого не вынимать.
+4. Вынуть флешку, вставить адаптер Bluetooth, перезапустить CIC.
+5. Подключить телефон к «BMW CIC».
+
+## Android Auto
+
+Телефон работает только с магнитолой, у которой есть сертификат. Нужны свои сертификат и ключ: файлы `HU.CRT` и `HU.KEY` на флешке рядом с `copie_scr.sh`. **В сборке их нет, и с получением мы не помогаем.** Без них сборка 1 поставит всё остальное.
+
+Картинка закрывает парктроник и камеру, если её показывает CIC. Пробуйте только стоя.
+
+## Удаление
+
+1. Распаковать сборку 5 на пустую флешку.
+2. Открыть `UNINSTALL.TXT`. Каждая строка без `#` будет удалена. Перед тем, что хочешь **оставить**, поставь `#`. Если ничего не менять, удалится всё.
+3. Вставить флешку в загруженный CIC, дождаться **УДАЛЕНО**, перезапустить CIC.
+
+```
+ANDROID_AUTO
+BLUETOOTH
+#WIDGETS          <- останется
+MAP_STYLE
+```
+
+## Что проверено
+
+| Что | Где |
 |---|---|
-| K10482A | В машине |
-| M11431A (ECE, номер сборки 9283417A) | Только на стенде |
+| Музыка по Bluetooth (AAC), названия, обложки, вперёд и назад | В машине |
+| Плеер с обложкой и бортовой компьютер в полиэкране | В машине |
+| Страница "Дополнения", полоска громкости, значения машины | В машине |
+| Стили карты, запись в файл на диске | В машине |
+| Android Auto по кабелю, запуск с флешки: картинка, ручка, музыка по кабелю без сжатия (Samsung S24+) | В машине |
+| Диагностика: чтение блоков и ошибок | В машине |
+| Музыка с флешки, запоминание случайного порядка | Только на стенде |
+| Звонки: частично, со звуком есть проблемы | Только на стенде |
+| Android Auto, установленный на диск CIC, передача скорости телефону | Только тестовыми программами, на CIC не запускалось |
+| Первая установка одной флешкой; флешка удаления со списком | Только тестовыми программами, на CIC не запускалось |
+| Плеер и бортовой компьютер появляются сами, без смены экрана | Только тестовыми программами, на CIC не запускалось |
+| Радиостанция в плеере | Только тестовыми программами, на CIC не запускалось |
+| Стирание ошибок | Только тестовыми программами, на CIC не запускалось |
 
-CCC, CIC MID (Business), CHAMP и NBT не поддерживаются.
+«Стенд» — это CIC, запущенный на ПК. Он полезен, но машину не заменяет. Тестовая машина у нас одна.
 
-## Как мы это делаем
+## Сотрудничество
 
-- Штатный интерфейс остаётся, чужой оболочки поверх него нет.
-- Без пайки и самодельного железа.
-- Файлы карт и штатные программы прошивки не заменяются. Цвета меняются только в памяти.
-- К каждой тестовой сборке будут откат к штатному состоянию, контрольные суммы и честный список: что проверено в машине, а что нет.
+Мы открыты для сотрудничества. Исходный код не публикуем, но если хочешь дружить с нами кодом, пиши: открой [issue](../../issues) и расскажи, чем хочешь заняться. Отчёты с других машин помогают не меньше: машина и год, адаптер, телефон, что делал, что увидел. Прежде чем выкладывать логи, просмотри их: там могут быть имена и адреса твоих устройств.
 
 ## Важно
 
-Это любительский проект. Он не создан, не одобрен и не поддерживается BMW или другими упомянутыми компаниями; все названия принадлежат их владельцам. Вмешательство в программы головного устройства может вывести его из строя, всё делается на свой риск. Настраивайте только на стоянке.
+Это любительский проект. Он не создан, не одобрен и не поддерживается BMW, Google, Яндексом и другими упомянутыми компаниями; все названия принадлежат их владельцам. Бесплатно для личного некоммерческого использования. Лицензии чужих частей лежат в папке `LICENCES` каждой сборки.
 
-В сборках не будет прошивок BMW, данных карт и кодов активации, и с их получением мы не помогаем.
+В сборках нет прошивок BMW, данных карт, кодов активации и сертификата Android Auto, и с их получением мы не помогаем.
