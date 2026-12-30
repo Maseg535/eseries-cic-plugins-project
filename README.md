@@ -18,13 +18,13 @@ One package = one empty FAT32 stick.
 
 | Package | What it does |
 |---|---|
-| [1-all](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip?raw=true) | Everything. Android Auto only with your own certificate, see below |
-| [2-without-android-auto](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip?raw=true) | Bluetooth, widgets, map styles, page "Extras" |
-| [3-android-auto-only](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip?raw=true) | Adds Android Auto. Needs 1 or 2 in the CIC first |
-| [4-diagnosis](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip?raw=true) | Reads units and faults of the car, installs nothing |
-| [5-uninstall](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip?raw=true) | Takes out what you choose in a list |
+| [1-all](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip) | Everything. Android Auto only with your own certificate, see below |
+| [2-without-android-auto](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip) | Bluetooth, widgets, map styles, page "Extras" |
+| [3-android-auto-only](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip) | Adds Android Auto. Needs 1 or 2 in the CIC first |
+| [4-diagnosis](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip) | Reads units and faults of the car, installs nothing |
+| [5-uninstall](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip) | Takes out what you choose in a list |
 
-Most people need 1 or 2, and 5 on a second stick just in case. Checksums: [SHA256SUMS.txt](releases/0.9.8-beta/SHA256SUMS.txt).
+Most people need 1 or 2, and 5 on a second stick just in case. Checksums: [SHA256SUMS.txt](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/SHA256SUMS.txt).
 
 ## What you need
 
@@ -117,13 +117,13 @@ The packages hold no BMW firmware, no map data, no activation codes and no Andro
 
 | Сборка | Что делает |
 |---|---|
-| [1-all](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip?raw=true) | Всё сразу. Android Auto только со своим сертификатом, об этом ниже |
-| [2-without-android-auto](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip?raw=true) | Bluetooth, виджеты, стили карты, страница «Дополнения» |
-| [3-android-auto-only](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip?raw=true) | Добавляет Android Auto. Сначала в CIC должна стоять 1 или 2 |
-| [4-diagnosis](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip?raw=true) | Читает блоки и ошибки машины, ничего не устанавливает |
-| [5-uninstall](releases/0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip?raw=true) | Удаляет то, что выбрано в списке |
+| [1-all](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip) | Всё сразу. Android Auto только со своим сертификатом, об этом ниже |
+| [2-without-android-auto](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip) | Bluetooth, виджеты, стили карты, страница «Дополнения» |
+| [3-android-auto-only](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip) | Добавляет Android Auto. Сначала в CIC должна стоять 1 или 2 |
+| [4-diagnosis](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip) | Читает блоки и ошибки машины, ничего не устанавливает |
+| [5-uninstall](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip) | Удаляет то, что выбрано в списке |
 
-Обычно нужна 1 или 2, и ещё 5 на второй флешке, на всякий случай. Контрольные суммы: [SHA256SUMS.txt](releases/0.9.8-beta/SHA256SUMS.txt).
+Обычно нужна 1 или 2, и ещё 5 на второй флешке, на всякий случай. Контрольные суммы: [SHA256SUMS.txt](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/SHA256SUMS.txt).
 
 ## Что понадобится
 
