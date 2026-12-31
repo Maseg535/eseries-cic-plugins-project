@@ -1,29 +1,34 @@
-# Makes a GitHub release out of a finished folder releases/VERSION. Builds nothing. Runs only by hand: Actions, Release, Run workflow.
+# Makes GitHub releases out of finished folders releases/VERSION. Builds nothing. Runs only by hand: Actions, Release, Run workflow.
 name: Release
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Folder in releases/
+        description: Folders in releases/, the oldest first
         required: true
-        default: 0.9.8-beta
+        default: 0.9.9-beta 0.9.10-beta
 permissions:
   contents: write
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
-      V: ${{ inputs.version }}
+      ALL: ${{ inputs.version }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Check the files
         run: |
-          [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9]+)?$ ]] || { echo "not a version: $V"; exit 1; }
-          cd "releases/$V"
-          sha256sum -c SHA256SUMS.txt
+          read -ra L <<< "$ALL"; [ ${#L[@]} -gt 0 ]
+          for V in "${L[@]}"; do
+            [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9]+)?$ ]] || { echo "not a version: $V"; exit 1; }
+            ( cd "releases/$V" && sha256sum -c SHA256SUMS.txt )
+          done
       - name: Release
         run: |
-          pre=; case "$V" in *-*) pre=--prerelease ;; esac
-          gh release create "v$V" "releases/$V"/*.zip "releases/$V/SHA256SUMS.txt" --target "$GITHUB_SHA" --title "${V/-/ }" --notes-file "releases/$V/NOTES.md" $pre
+          read -ra L <<< "$ALL"
+          for V in "${L[@]}"; do
+            pre=; case "$V" in *-*) pre=--prerelease ;; esac
+            gh release create "v$V" "releases/$V"/*.zip "releases/$V/SHA256SUMS.txt" --target "$GITHUB_SHA" --title "${V/-/ }" --notes-file "releases/$V/NOTES.md" $pre
+          done

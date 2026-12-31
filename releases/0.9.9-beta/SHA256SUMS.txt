@@ -1,0 +1,5 @@
+998dca5964cbb22d74a4699f5e0bd20d62f5133f925db4b1068365ed23ddbda6  CIC-Plugins-0.9.9-beta-1-all.zip
+3175938497d13bec05011e5d405075097d39875c5a471076e74036fdad272394  CIC-Plugins-0.9.9-beta-2-without-android-auto.zip
+079a644bc5c1a6671643cdb27d93f58ddbcd6ba9ff60fcada5f796c0870c34f4  CIC-Plugins-0.9.9-beta-3-android-auto-only.zip
+e6544c1b64c3232b645fff0c92ae3635e884235017bdc9c5be084d2c018c819c  CIC-Plugins-0.9.9-beta-4-diagnosis.zip
+35055b5c3599542f0bb1559eb50e1aa191df8f2a24621323b0dc6a43483c7c5f  CIC-Plugins-0.9.9-beta-5-uninstall.zip
