@@ -2,7 +2,7 @@
 
 Bluetooth music with covers, phone calls, split screen widgets, map styles and Android Auto for the BMW CIC HIGH of the E series, **inside the stock interface and without a Combox**.
 
-> **Version 0.9.8, beta.** It changes files on your head unit. In the worst case the head unit stops working. You do it at your own risk.
+> **Beta.** It changes files on your head unit. In the worst case the head unit stops working. You do it at your own risk.
 >
 > **The interface is partly in Russian.** The page "Extras", the widgets and the Android Auto page speak English, Russian, Turkish, German and Spanish. Some messages, among them those of the diagnosis stick, are in Russian only.
 
@@ -16,15 +16,19 @@ Bluetooth music with covers, phone calls, split screen widgets, map styles and A
 
 One package = one empty FAT32 stick.
 
-| Package | What it does |
-|---|---|
-| [1-all](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip) | Everything. Android Auto only with your own certificate, see below |
-| [2-without-android-auto](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip) | Bluetooth, widgets, map styles, page "Extras" |
-| [3-android-auto-only](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip) | Adds Android Auto. Needs 1 or 2 in the CIC first |
-| [4-diagnosis](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip) | Reads units and faults of the car, installs nothing |
-| [5-uninstall](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip) | Takes out what you choose in a list |
+**[0.9.9 beta](https://github.com/Maseg535/eseries-cic-plugins-project/releases/tag/v0.9.9-beta)**: driven in our test car. Android Auto no longer loses its picture, the voice key of the steering wheel calls the assistant. Take this one if you are not sure.
 
-Most people need 1 or 2, and 5 on a second stick just in case. Checksums: [SHA256SUMS.txt](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/SHA256SUMS.txt).
+**[0.9.10 beta](https://github.com/Maseg535/eseries-cic-plugins-project/releases/tag/v0.9.10-beta)**: the newest, **not tested in a car yet**. It is 0.9.9 with one repair: Android Auto no longer draws its picture anew during the drive.
+
+| Package | What it does | Driven in a car | Not tested in a car |
+|---|---|---|---|
+| `1-all` | Everything. Android Auto only with your own certificate, see below | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-1-all.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-1-all.zip) |
+| `2-without-android-auto` | Bluetooth, widgets, map styles, page "Extras" | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-2-without-android-auto.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-2-without-android-auto.zip) |
+| `3-android-auto-only` | Adds Android Auto. Needs 1 or 2 in the CIC first | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-3-android-auto-only.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-3-android-auto-only.zip) |
+| `4-diagnosis` | Reads units and faults of the car, installs nothing | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-4-diagnosis.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-4-diagnosis.zip) |
+| `5-uninstall` | Takes out what you choose in a list | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-5-uninstall.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-5-uninstall.zip) |
+
+Most people need 1 or 2, and 5 on a second stick just in case. Checksums are attached to [each version](https://github.com/Maseg535/eseries-cic-plugins-project/releases/).
 
 ## What you need
 
@@ -54,6 +58,12 @@ A phone talks only to a head unit that has a certificate. You need your own cert
 
 The picture covers the parking distance display and a camera shown by the CIC. Try it only while parked.
 
+The voice key of the steering wheel calls the assistant, and it hears you through the microphone of the car. Without Android Auto the key calls the assistant of the phone over Bluetooth; its answer can be very quiet, then try the volume keys of the phone while it speaks. If your car has the voice control of BMW, the key starts both.
+
+## Update
+
+Put package 1 or 2 of the new version over the old one, in the same way as the first time.
+
 ## Uninstall
 
 1. Unpack package 5 onto an empty stick.
@@ -69,22 +79,28 @@ MAP_STYLE
 
 ## What was tested
 
+"In a car" was seen with 0.9.9 and earlier. 0.9.10 itself has not been in a car yet.
+
 | What | Where |
 |---|---|
 | Bluetooth music (AAC), track names, covers, next and previous | In a car |
 | Player with cover and board computer in the split screen | In a car |
 | Page Extras, volume bar, values of the car | In a car |
 | Map styles, written into the file on the disk | In a car |
-| Android Auto by cable, started from a stick: picture, knob, music by cable without compression (Samsung S24+) | In a car |
+| Android Auto by cable: picture, knob, music by cable without compression, next and previous (Samsung S24+) | In a car |
+| Android Auto installed on the disk of the CIC, speed told to the phone | In a car |
+| Voice key and assistant in Android Auto, with the microphone of the car | In a car |
+| Voice key without Android Auto: the assistant answers, but very quietly | In a car |
 | Diagnosis: reading of units and faults | In a car |
 | Music from a USB stick, random order that is remembered | Test setup only |
 | Calls: partly, sound has faults | Test setup only |
-| Android Auto installed on the disk of the CIC, speed told to the phone | Test programs only, never on a CIC |
-| First installation with one stick; uninstall stick with its list | Test programs only, never on a CIC |
+| Title and cover of the music of Android Auto in our player | Test programs only, never on a CIC |
+| First installation with one stick, installer of the public packages; uninstall stick with its list | Test programs only, never on a CIC |
 | Player and board computer come by themselves, without a change of the screen | Test programs only, never on a CIC |
 | Radio station in the player | Test programs only, never on a CIC |
 | Installation on a firmware that is not in the list | Test programs only, never on a CIC |
 | Clearing of faults | Test programs only, never on a CIC |
+| 0.9.10: Android Auto no longer draws the whole picture anew during a drive | Test programs only, never on a CIC |
 
 "Test setup" means a CIC running on a PC. It is useful, but it is not a car. We have one test car.
 
@@ -115,7 +131,7 @@ This is a hobby project. It is not made, approved or supported by BMW, Google, Y
 
 The packages hold no BMW firmware, no map data, no activation codes and no Android Auto certificate, and we will not help to get them.
 
-Our Android Auto is not a version or a modification of [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) by josemalm32. We studied that project, thanks to its author. The two projects are not connected.
+**Origin.** Our Android Auto was written separately. It is not a version or a modification of [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) by josemalm32, and the packages contain none of its code. We studied that project and learnt facts about the CIC from it, such as key numbers and the order in which the decoder is set up. Thanks to its author. AAPlugin has its own licence, PolyForm Noncommercial. The projects are not connected.
 
 ---
 
@@ -123,7 +139,7 @@ Our Android Auto is not a version or a modification of [AAPlugin](https://github
 
 Музыка по Bluetooth с обложками, звонки, виджеты полиэкрана, стили карты и Android Auto для BMW CIC HIGH E-серии. **В штатном интерфейсе и без Combox.**
 
-> **Версия 0.9.8, бета.** Она меняет файлы на головном устройстве. В худшем случае оно перестанет работать. Всё на свой страх и риск.
+> **Бета.** Она меняет файлы на головном устройстве. В худшем случае оно перестанет работать. Всё на свой страх и риск.
 >
 > **Интерфейс частично русскоязычный.** Страница «Дополнения», виджеты и страница Android Auto есть на русском, английском, турецком, немецком и испанском. Часть сообщений, в том числе надписи диагностики, только на русском.
 
@@ -131,15 +147,19 @@ Our Android Auto is not a version or a modification of [AAPlugin](https://github
 
 Одна сборка = одна пустая флешка FAT32.
 
-| Сборка | Что делает |
-|---|---|
-| [1-all](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-1-all.zip) | Всё сразу. Android Auto только со своим сертификатом, об этом ниже |
-| [2-without-android-auto](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-2-without-android-auto.zip) | Bluetooth, виджеты, стили карты, страница «Дополнения» |
-| [3-android-auto-only](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-3-android-auto-only.zip) | Добавляет Android Auto. Сначала в CIC должна стоять 1 или 2 |
-| [4-diagnosis](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-4-diagnosis.zip) | Читает блоки и ошибки машины, ничего не устанавливает |
-| [5-uninstall](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/CIC-Plugins-0.9.8-beta-5-uninstall.zip) | Удаляет то, что выбрано в списке |
+**[0.9.9 бета](https://github.com/Maseg535/eseries-cic-plugins-project/releases/tag/v0.9.9-beta)**: ездила в нашей тестовой машине. Android Auto больше не теряет картинку, кнопка голоса на руле вызывает ассистента. Если сомневаешься, бери её.
 
-Обычно нужна 1 или 2, и ещё 5 на второй флешке, на всякий случай. Контрольные суммы: [SHA256SUMS.txt](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.8-beta/SHA256SUMS.txt).
+**[0.9.10 бета](https://github.com/Maseg535/eseries-cic-plugins-project/releases/tag/v0.9.10-beta)**: самая новая, **в машине ещё не проверена**. Это 0.9.9 с одним исправлением: Android Auto больше не перерисовывает картинку в поездке.
+
+| Сборка | Что делает | Ездила в машине | В машине не проверена |
+|---|---|---|---|
+| `1-all` | Всё сразу. Android Auto только со своим сертификатом, об этом ниже | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-1-all.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-1-all.zip) |
+| `2-without-android-auto` | Bluetooth, виджеты, стили карты, страница «Дополнения» | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-2-without-android-auto.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-2-without-android-auto.zip) |
+| `3-android-auto-only` | Добавляет Android Auto. Сначала в CIC должна стоять 1 или 2 | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-3-android-auto-only.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-3-android-auto-only.zip) |
+| `4-diagnosis` | Читает блоки и ошибки машины, ничего не устанавливает | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-4-diagnosis.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-4-diagnosis.zip) |
+| `5-uninstall` | Удаляет то, что выбрано в списке | [0.9.9](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.9-beta/CIC-Plugins-0.9.9-beta-5-uninstall.zip) | [0.9.10](https://github.com/Maseg535/eseries-cic-plugins-project/releases/download/v0.9.10-beta/CIC-Plugins-0.9.10-beta-5-uninstall.zip) |
+
+Обычно нужна 1 или 2, и ещё 5 на второй флешке, на всякий случай. Контрольные суммы лежат у [каждой версии](https://github.com/Maseg535/eseries-cic-plugins-project/releases/).
 
 ## Что понадобится
 
@@ -169,6 +189,12 @@ Our Android Auto is not a version or a modification of [AAPlugin](https://github
 
 Картинка закрывает парктроник и камеру, если её показывает CIC. Пробуйте только стоя.
 
+Кнопка голоса на руле вызывает ассистента, он слышит тебя через микрофон машины. Без Android Auto кнопка вызывает ассистента телефона по Bluetooth; ответ может быть очень тихим, тогда попробуй кнопки громкости телефона, пока он говорит. Если в машине есть штатное голосовое управление BMW, кнопка включит оба.
+
+## Обновление
+
+Поставить сборку 1 или 2 новой версии поверх старой, так же, как в первый раз.
+
 ## Удаление
 
 1. Распаковать сборку 5 на пустую флешку.
@@ -184,22 +210,28 @@ MAP_STYLE
 
 ## Что проверено
 
+«В машине» относится к 0.9.9 и более ранним. Сама 0.9.10 в машине ещё не была.
+
 | Что | Где |
 |---|---|
 | Музыка по Bluetooth (AAC), названия, обложки, вперёд и назад | В машине |
 | Плеер с обложкой и бортовой компьютер в полиэкране | В машине |
 | Страница "Дополнения", полоска громкости, значения машины | В машине |
 | Стили карты, запись в файл на диске | В машине |
-| Android Auto по кабелю, запуск с флешки: картинка, ручка, музыка по кабелю без сжатия (Samsung S24+) | В машине |
+| Android Auto по кабелю: картинка, ручка, музыка по кабелю без сжатия, вперёд и назад (Samsung S24+) | В машине |
+| Android Auto, установленный на диск CIC, передача скорости телефону | В машине |
+| Кнопка голоса и ассистент в Android Auto, с микрофоном машины | В машине |
+| Кнопка голоса без Android Auto: ассистент отвечает, но очень тихо | В машине |
 | Диагностика: чтение блоков и ошибок | В машине |
 | Музыка с флешки, запоминание случайного порядка | Только на стенде |
 | Звонки: частично, со звуком есть проблемы | Только на стенде |
-| Android Auto, установленный на диск CIC, передача скорости телефону | Только тестовыми программами, на CIC не запускалось |
-| Первая установка одной флешкой; флешка удаления со списком | Только тестовыми программами, на CIC не запускалось |
+| Название и обложка музыки из Android Auto в нашем плеере | Только тестовыми программами, на CIC не запускалось |
+| Первая установка одной флешкой, установщик публичных сборок; флешка удаления со списком | Только тестовыми программами, на CIC не запускалось |
 | Плеер и бортовой компьютер появляются сами, без смены экрана | Только тестовыми программами, на CIC не запускалось |
 | Радиостанция в плеере | Только тестовыми программами, на CIC не запускалось |
 | Установка на прошивку не из списка | Только тестовыми программами, на CIC не запускалось |
 | Стирание ошибок | Только тестовыми программами, на CIC не запускалось |
+| 0.9.10: Android Auto больше не перерисовывает всю картинку в поездке | Только тестовыми программами, на CIC не запускалось |
 
 «Стенд» — это CIC, запущенный на ПК. Он полезен, но машину не заменяет. Тестовая машина у нас одна.
 
@@ -230,4 +262,4 @@ MAP_STYLE
 
 В сборках нет прошивок BMW, данных карт, кодов активации и сертификата Android Auto, и с их получением мы не помогаем.
 
-Наш Android Auto не версия и не переделка [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) (josemalm32). Этот проект мы изучали, спасибо автору. Проекты между собой не связаны.
+**Происхождение.** Наш Android Auto написан отдельно. Это не версия и не переделка [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) (josemalm32), и кода из него в сборках нет. Мы изучали этот проект и взяли из него факты о работе CIC, например номера клавиш и порядок настройки декодера. Спасибо автору. AAPlugin распространяется по своей лицензии, PolyForm Noncommercial, проекты между собой не связаны.
