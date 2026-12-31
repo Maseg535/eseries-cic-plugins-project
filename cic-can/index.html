@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BMW CIC and the CAN bus</title>
+<meta name="description" content="Which 120 CAN messages the BMW CIC reads from the car and which 53 it can send, in English and Russian, with search.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f5f7;color:#1d2731;line-height:1.5;overflow-x:hidden}
+.page{max-width:1100px;margin:0 auto;padding:24px 16px 56px}
+html[lang=en] [data-l=ru],html[lang=ru] [data-l=en]{display:none!important}
+a{color:#1d4ed8}
+.hero{background:#111827;color:#f9fafb;border-radius:18px;padding:28px 24px;box-shadow:0 18px 40px rgba(17,24,39,.18)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.hero h1{margin:0 0 8px;font-size:34px;line-height:1.15}
+.hero p{margin:0;color:#cbd5e1;max-width:640px}
+.lang{display:flex;flex:none;border:1px solid #475569;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#cbd5e1;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#f9fafb;color:#111827}
+.card{margin-top:22px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 12px 28px rgba(15,23,42,.08)}
+h2{margin:0 0 12px;font-size:24px;color:#0f172a}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 8px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+ol,ul{margin:0 0 12px;padding-left:22px}li{margin:4px 0}
+footer{margin-top:22px;font-size:14px;color:#64748b}
+svg{display:block;width:100%;height:auto}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.types b,.types small{display:inline-block;margin-top:6px}.types small{margin-left:8px;color:#475569}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0}.pair p{margin:8px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.bar input[type=search],.bar select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #94a3b8;border-radius:10px;background:#fff;color:inherit;min-width:0}.bar input[type=search]{flex:1 1 200px}
+.bar label{display:flex;align-items:center;gap:8px;min-height:44px}.bar input[type=checkbox]{width:20px;height:20px}
+.r{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:7px 0 7px calc(var(--d)*18px);border-bottom:1px solid #e5e7eb}
+.r code{color:#475569;font-size:14px}.r small{font-size:13px;color:#475569}.r .k{flex-basis:100%;overflow-wrap:anywhere;color:#9a3412}.r.off{opacity:.6}
+h3{margin:22px 0 4px;font-size:18px}
+@media(max-width:720px){.hero h1{font-size:27px}.top{flex-direction:column-reverse}.types{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:minmax(0,1fr)}.r{padding-left:calc(var(--d)*12px)}}
+.i{padding:12px 0;border-bottom:1px solid #e5e7eb}.i code{font-size:14px;color:#0f172a;background:#eef2f7;border-radius:5px;padding:1px 6px;margin:0 6px 4px 0;display:inline-block;overflow-wrap:anywhere}
+.i p{margin:4px 0 0}.i .s{font-size:14px;color:#475569}.i .w{color:#9a3412;font-weight:600}
+.c{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-bottom:1px solid #e5e7eb}.c b{font-family:Consolas,Menlo,monospace}.c small{grid-column:2;color:#475569;overflow-wrap:anywhere}
+td code{overflow-wrap:anywhere}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:14px 0}.flow div{flex:1 1 200px;border:1px solid #cbd5e1;border-radius:12px;padding:12px}.flow small{display:block;color:#475569;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div class="top"><div>
+    <h1><span data-l="en">The CIC and the CAN bus</span><span data-l="ru">CIC и шина CAN</span></h1>
+    <p data-l="en">Which 120 CAN messages the CIC reads from the car and which 53 it can send. For emulators, a CIC on the bench and retrofits.</p><p data-l="ru">Какие 120 сообщений CAN блок CIC читает из машины и какие 53 умеет посылать. Для эмуляторов, CIC на столе и дооснащения.</p>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="ru" aria-pressed="false">Русский</button></div></div>
+</header>
+<section class="card">
+  <h2><span data-l="en">How the CIC talks to the car</span><span data-l="ru">Как CIC разговаривает с машиной</span></h2>
+  <div class="flow"><div><b>K-CAN</b><small><span data-l="en">100 kbit/s. Body, cluster, climate, keys. Engine data arrive here through another gateway of the car.</span><span data-l="ru">100 кбит/с. Кузов, приборка, климат, ключ. Данные мотора приходят сюда через другой шлюз машины.</span></small></div><div><b>IOC</b><small><span data-l="en">A small processor inside the CIC, connected to the CAN bus. It works by a fixed table.</span><span data-l="ru">Маленький процессор внутри CIC, подключённый к CAN. Работает по готовой таблице.</span></small></div><div><b><span data-l="en">Main processor</span><span data-l="ru">Главный процессор</span></b><small><span data-l="en">Menu, map, music. It gets finished functions, for example "engine speed", and no raw frames.</span><span data-l="ru">Меню, карта, музыка. Получает готовые функции, например «обороты», а не сырые кадры.</span></small></div></div>
+  <ul>
+  <li><span data-l="en">The table turns 120 CAN messages into 175 functions. A message that is not in it does not reach the main processor this way.</span><span data-l="ru">Таблица превращает 120 сообщений CAN в 175 функций. Чего в ней нет, то этим путём до главного процессора не дойдёт.</span></li>
+  <li><span data-l="en">The other way there are 53 CAN messages. The CIC cannot send any frame you like, only these.</span><span data-l="ru">Обратно идут 53 сообщения CAN. Произвольный кадр CIC послать не может, только эти.</span></li>
+  <li><span data-l="en">Diagnosis takes a separate way and is not in this table.</span><span data-l="ru">Диагностика идёт отдельным путём, и в этой таблице её нет.</span></li>
+  </ul>
+</section>
+<section class="card">
+  <h2><span data-l="en">Messages</span><span data-l="ru">Сообщения</span></h2>
+  <div class="bar"><input type="search" id="q" aria-label="Search"><select id="d" aria-label="Direction"><option value="" data-en="Both directions" data-ru="Оба направления"></option><option value="0" data-en="Reads from the car" data-ru="Читает из машины"></option><option value="1" data-en="Can send to the car" data-ru="Умеет посылать"></option></select><select id="t" aria-label="Group"></select></div>
+  <p id="n" aria-live="polite"></p>
+  <div id="list"></div>
+</section>
+<section class="card">
+  <h2><span data-l="en">Other firmware, other table</span><span data-l="ru">Другая прошивка, другая таблица</span></h2>
+<p data-l="en">Number of different CAN messages in the tables for the E9x and its relatives (E89 series in the BMW data), by version of the data:</p><p data-l="ru">Сколько разных сообщений CAN в таблицах для E9x и родственных машин (в данных BMW это серия E89), по версиям данных:</p>  <table><thead><tr><th><span data-l="en">Data</span><span data-l="ru">Данные</span></th><th><span data-l="en">Reads</span><span data-l="ru">Читает</span></th><th><span data-l="en">Sends</span><span data-l="ru">Посылает</span></th></tr></thead><tbody><tr><td>v39</td><td>90</td><td>51</td></tr><tr><td><b>v41</b>, <span data-l="en">this page</span><span data-l="ru">эта страница</span></td><td>120</td><td>53</td></tr><tr><td><span data-l="en">v44 to v75</span><span data-l="ru">от v44 до v75</span></td><td>121</td><td>54</td></tr></tbody></table>
+</section>
+<section class="card">
+  <h2><span data-l="en">How sure this is</span><span data-l="ru">Насколько это точно</span></h2>
+  <ul>
+  <li><span data-l="en">The table was read from a firmware file of the CIC, version v41. We did not run it for this page.</span><span data-l="ru">Таблица прочитана из файла прошивки CIC версии v41. Для этой страницы мы её не запускали.</span></li>
+  <li><span data-l="en">The table serves many models. Which messages a particular car really sends is a separate question.</span><span data-l="ru">Таблица общая для многих моделей. Какие сообщения есть в конкретной машине, это отдельный вопрос.</span></li>
+  <li><span data-l="en">The CIC sends some of its messages by itself, for example navigation data. We never sent a command from this table with a program of our own, so we do not know if the IOC accepts it.</span><span data-l="ru">Часть сообщений CIC шлёт сам, например данные навигации. Своей программой мы ни одной команды из этой таблицы не посылали и не знаем, примет ли её IOC.</span></li>
+  <li><span data-l="en">Descriptions are ours, from the names of the functions. Numbers like 05.CBE are block and function on the MOST side of the CIC.</span><span data-l="ru">Описания наши, по названиям функций. Числа вида 05.CBE это блок и функция на стороне MOST внутри CIC.</span></li>
+  <li><span data-l="en">Layout of the bytes: see our <a href="https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html">DBC table</a>. It is a separate work, so some names there differ.</span><span data-l="ru">Раскладка байтов: в нашей <a href="https://maseg535.github.io/E90-and-e8x-DBC-mega-merge-project/can_ids_reference.html">таблице DBC</a>. Это отдельная работа, поэтому часть названий там отличается.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p><a href="../cic-coding/"><span data-l="en">Coding of the CIC</span><span data-l="ru">Кодирование CIC</span></a></p>
+  <p><a href="../cic-audio-pages/"><span data-l="en">Audio pages of the CIC</span><span data-l="ru">Аудиостраницы CIC</span></a></p>
+  <p><a href="../idrive-versions/"><span data-l="en">iDrive generations</span><span data-l="ru">Поколения iDrive</span></a></p>
+  <p><a href="../"><span data-l="en">Back to E-Series CIC Plugins</span><span data-l="ru">Назад к E-Series CIC Plugins</span></a></p>
+  <p data-l="en">A hobby project. It is not made, approved or supported by BMW or any other company named here. All names belong to their owners. This page holds no BMW firmware or coding files.</p><p data-l="ru">Любительский проект. Он не создан, не одобрен и не поддерживается BMW и другими названными компаниями. Все названия принадлежат их владельцам. На странице нет прошивок и файлов кодирования BMW.</p>
+</footer>
+</div>
+<script>
+(function(){
+  /* sent by the CIC, CAN id, group, ru, en, functions inside the CIC */
+  var P=[
+[0,"0A8","e","Момент двигателя, сцепление, контакт педали тормоза","Engine torque, clutch, brake pedal contact","05.CCB 05.CCD 05.CCF"],
+[0,"0A9","e","Максимальный доступный момент","Maximum available torque","05.CCC"],
+[0,"0AA","e","Обороты, положение педали газа","Engine speed, accelerator position","05.CB9 05.CBE"],
+[0,"195","e","Кнопка старт-стоп (MSA)","Start-stop button (MSA)","05.CBF"],
+[0,"1D0","e","Температура двигателя, впрыск, состояние двигателя","Engine temperature, injection, engine state","05.CB8 05.CC3 05.22B"],
+[0,"2F3","e","Подсказка передачи","Gear change hint","05.CC2"],
+[0,"304","e","Передача","Gear","05.228"],
+[0,"308","e","Состояние старт-стоп (MSA)","State of start-stop (MSA)","05.CBA 05.21A 05.21B 05.21C"],
+[0,"381","e","Уровень масла","Oil level","05.22E"],
+[0,"3B0","e","Задний ход","Reverse gear","05.22C"],
+[0,"0C4","m","Угол руля","Steering wheel angle","05.505"],
+[0,"0CE","m","Скорость каждого колеса","Speed of each wheel","05.712"],
+[0,"1A0","m","Скорость машины, ускорения, поворот кузова, режим движения","Vehicle speed, accelerations, yaw, driving condition","05.500 05.501 05.502 05.221 05.229"],
+[0,"1A6","m","Пробег, счётчик пути","Distance counter","05.507"],
+[0,"200","m","Состояние круиз-контроля","State of the cruise control","05.700"],
+[0,"2B2","m","Давление в тормозах","Brake pressure","05.CCE"],
+[0,"31A","m","Кнопка ECO","ECO button","C0.C44"],
+[0,"34F","m","Ручник","Handbrake","05.CB5"],
+[0,"399","m","M Drive","M Drive","05.C70"],
+[0,"439","m","Советы ECO, история езды","ECO tips, driving history","C0.C43 C0.C7C C0.C7D"],
+[0,"0F2","b","Багажник","Tailgate","05.CB4"],
+[0,"1F6","b","Поворотники","Turn signals","05.CCA"],
+[0,"1FE","b","Удар, автоматический экстренный вызов","Crash, automatic emergency call","05.C99 05.22A"],
+[0,"21A","b","Наружный свет, ближний свет","Exterior lights, low beam","05.720 05.227"],
+[0,"226","b","Сила дождя","Rain intensity","05.CC8"],
+[0,"24B","b","Датчики дверей","Door sensors","05.CB3"],
+[0,"27E","b","Крыша кабриолета","Convertible top","05.721"],
+[0,"2A6","b","Подрулевой рычаг дворников","Wiper stalk","05.702"],
+[0,"2E4","b","Прицеп","Trailer","05.C90"],
+[0,"2FA","b","Пассажир на сиденье, ремни","Occupied passenger seat, seat belts","05.CAD 05.CB6"],
+[0,"2FC","b","Центральный замок","Central locking","05.C82"],
+[0,"3B6","b","Окно водителя","Driver's window","05.CBC"],
+[0,"3B7","b","Заднее окно со стороны водителя","Rear window, driver's side","05.CC7"],
+[0,"3B8","b","Окно пассажира","Passenger's window","05.CBB"],
+[0,"3B9","b","Заднее окно со стороны пассажира","Rear window, passenger's side","05.CC5"],
+[0,"3BA","b","Люк","Sunroof","05.CBD"],
+[0,"31C","t","Датчики давления: состояние, значения, предупреждения","Pressure sensors: state, values, warnings","05.206 05.207 05.20A 05.20B 05.20C"],
+[0,"31D","t","Контроль шин по ABS (RPA)","Tyre monitoring by ABS (RPA)","05.250"],
+[0,"1C2","p","Расстояния парктроника","Parking sensor distances","05.231"],
+[0,"1C6","p","Звук парктроника","Parking sensor sound","05.232"],
+[0,"24A","p","Состояние парктроника","State of the parking sensors","05.230"],
+[0,"365","p","Расстояния парктроника спереди","Parking sensor distances, front","C0.C25"],
+[0,"36D","p","Расстояния парктроника сзади","Parking sensor distances, rear","C0.C26"],
+[0,"377","p","Состояние функции парктроника","State of the parking sensor function","C0.C27"],
+[0,"39B","p","Состояние камеры заднего вида","State of the rear view camera","E2.675"],
+[0,"3AF","p","Доступные функции парковки, способ включения","Available parking functions, way of activation","C0.C06 C0.C22"],
+[0,"1B5","c","Тепловой поток кондиционера","Heat flow of the air conditioning","71.259"],
+[0,"22A","c","Подогрев сиденья пассажира","Seat heating, passenger","71.241"],
+[0,"232","c","Подогрев сиденья водителя","Seat heating, driver","71.240"],
+[0,"23D","c","Запрос показа климата","Request to show the climate display","CF.311"],
+[0,"242","c","Панель климата, остаточное тепло","Climate panel, residual heat","71.200 71.201 71.202"],
+[0,"246","c","Подогрев заднего стекла","Rear window heater","71.257"],
+[0,"2CA","c","Температура снаружи","Outside temperature","71.256"],
+[0,"2E6","c","Климат водителя: температура, обдув, воздух","Climate for the driver: temperature, fan, air","71.222"],
+[0,"2EA","c","Климат пассажира: температура, обдув, воздух","Climate for the passenger: temperature, fan, air","71.223"],
+[0,"2EE","c","Климат кабриолета","Climate programme for the convertible","71.300"],
+[0,"2F0","c","Климат на стоянке","Climate functions while parked","71.230"],
+[0,"32E","c","Температура в салоне, внутренние данные климата","Inside temperature, internal climate data","71.255 71.25A"],
+[0,"36E","c","Состояние кондиционера","State of the air conditioning","71.C02"],
+[0,"1B4","k","Скорость на приборке и её единицы, лампа DSC, лампа ручника","Speed shown in the cluster and its unit, DSC lamp, handbrake lamp","E0.516 05.CB2 05.CC9 05.210"],
+[0,"205","k","Запрос гонга от приборки","Gong request from the cluster","E0.722"],
+[0,"27B","k","Лампы переключения","Shift lights","05.C71"],
+[0,"2BA","k","Секундомер","Stopwatch","E0.514"],
+[0,"2F8","k","Дата и время","Date and time","E0.515"],
+[0,"328","k","Счётчик секунд машины","Seconds counter of the car","05.920"],
+[0,"330","k","Запас хода, топливо, пробег","Range, fuel, odometer","E0.512 05.507 05.CA0"],
+[0,"336","k","Check Control: список сообщений","Check Control: list of messages","E0.502"],
+[0,"338","k","Check Control: активное сообщение","Check Control: active message","E0.500"],
+[0,"35C","k","Состояние бортового компьютера","State of the on-board computer","E0.513"],
+[0,"35E","k","Бортовой компьютер: данные поездки","On-board computer: trip data","E0.511"],
+[0,"360","k","Бортовой компьютер: начало поездки","On-board computer: start of the trip","E0.510"],
+[0,"362","k","Бортовой компьютер: средние скорость и расход","On-board computer: average speed and consumption","E0.509"],
+[0,"364","k","Бортовой компьютер: прибытие","On-board computer: arrival","E0.507"],
+[0,"366","k","Внешний экран приборки","External display of the cluster","E0.504"],
+[0,"367","k","Напоминания о ТО","Service reminders","E0.700"],
+[0,"592","k","Таймер","Timer","E0.506"],
+[0,"130","w","Зажигание, состояние клемм","Ignition, state of the terminals","05.220"],
+[0,"23A","w","Ключ","Key","05.224"],
+[0,"315","w","Режим машины","Vehicle mode","05.CC1"],
+[0,"38B","w","Аккумулятор","Battery","05.CB7"],
+[0,"3B3","w","Управление потребителями на стоянке","Control of the consumers while parked","05.800 05.801 05.C0A"],
+[0,"3BE","w","Время работы после выключения","Run-on time after switching off","05.900"],
+[0,"1B8","u","Крутилка iDrive старого типа: наклон, нажатие, вращение, кнопки","Older iDrive controller: tilt, push, turning, buttons","15.501 15.502 15.503 15.505 15.506"],
+[0,"1D6","u","Кнопки руля: телефон, громкость, поиск, голос, две программируемые","Steering wheel buttons: phone, volume, search, voice, two programmable ones","15.400 15.401 15.511 15.512 15.513 15.516"],
+[0,"264","u","Вращение крутилки iDrive","Turning of the iDrive controller","E5.C10"],
+[0,"267","u","Кнопки, наклон и нажатие iDrive","Buttons, tilt and push of the iDrive controller","E5.C20"],
+[0,"277","u","Ответ крутилки на настройку","Answer of the controller to its setup","E5.C30"],
+[0,"29F","u","Пульт задних мест","Remote control for the rear seats","15.700"],
+[0,"5E7","u","Крутилка iDrive: состояние, запрос сервиса","iDrive controller: state, service inquiry","C9.201 E5.C06 E5.C05"],
+[0,"202","d","Яркость подсветки","Brightness of the illumination","05.222"],
+[0,"2C0","d","Яркость экрана","Brightness of the screen","05.223"],
+[0,"33A","d","Состояние переднего экрана, поправка яркости","State of the front screen, brightness offset","6F.400 6F.4F0"],
+[0,"40E","n","GPS: дата","GPS: date","CD.200"],
+[0,"40F","n","GPS: время","GPS: time","CD.201"],
+[0,"412","n","GPS: положение","GPS: position","CD.202"],
+[0,"414","n","GPS: дополнительные данные","GPS: additional data","CD.203"],
+[0,"3A9","g","Настройка кнопки Power","Setting of the Power button","05.C30"],
+[0,"3AB","g","Настройка ламп переключения","Setting of the shift lights","05.C05"],
+[0,"3C4","g","Настройка подвески EDC","Setting of the EDC suspension","05.C25"],
+[0,"3D5","g","Настройка замков","Setting of the door locks","05.C10"],
+[0,"3D7","g","Настройка сигнализации","Setting of the alarm system","05.C20"],
+[0,"3D9","g","Настройка датчика дождя","Setting of the rain sensor","05.C40"],
+[0,"3DB","g","Настройка памяти сидений","Setting of the seat memory","05.C50"],
+[0,"3DD","g","Настройка света","Setting of the lights","05.C35"],
+[0,"3DF","g","Настройка климата","Setting of the climate control","71.400"],
+[0,"3F1","g","Настройка света, дополнение","Setting of the lights, extension","05.C36"],
+[0,"2C3","a","Экстренный вызов: состояние, службы, приглушение звука","Emergency call: state, services, muting","DE.C20 DE.C21 DE.C22 DE.C23"],
+[0,"312","a","Автоматический вызов сервиса","Automatic service call","E0.601 E0.602"],
+[0,"5C0","a","Запрос сервиса от CAS","Service inquiry from the CAS","C9.201"],
+[0,"5E0","a","Запрос сервиса и таймер от приборки","Service inquiry and timer from the cluster","C9.201 E0.506"],
+[0,"32F","h","Максимальный запас хода от батареи","Maximum range on the battery","C0.C51"],
+[0,"36F","h","Гибрид: режим, заряд, зарядка, температура батареи","Hybrid: mode, charge, charging, battery temperature","C0.C12 C0.C13 C0.C50 C0.C52 C0.C53 C0.C54 05.CB0"],
+[0,"2F7","s","Единицы измерения","Units","05.22D"],
+[0,"380","s","Номер кузова (VIN)","Chassis number (VIN)","05.C75"],
+[0,"388","s","Модель, страна, исполнение","Model, country, version","05.701 05.CC4 05.240 05.241"],
+[0,"3CE","o","Назначение не определено","Purpose not identified","15.C90"],
+[0,"3CF","o","Назначение не определено","Purpose not identified","15.C92"],
+[0,"586","o","Назначение не определено","Purpose not identified","D1.441 D1.448 D1.446"],
+[0,"59C","o","Назначение не определено","Purpose not identified","CC.414"],
+[0,"5E4","o","Назначение не определено","Purpose not identified","D1.441 D1.448 D1.446"],
+[1,"331","m","Круиз-контроль: заданные скорости","Cruise control: set speeds","05.700"],
+[1,"398","m","Управление шасси","Chassis control","05.200"],
+[1,"3CA","m","M Drive","M Drive","05.C70"],
+[1,"3A3","b","Дистанционная команда дверям","Remote command to the doors","05.C80"],
+[1,"38A","p","Ответ о звуке парктроника","Feedback on the parking sensor sound","C0.C29"],
+[1,"38F","p","Управление камерой заднего вида","Control of the rear view camera","E2.674"],
+[1,"3AE","p","Запрос функций парковки","Request of parking functions","C0.C05"],
+[1,"1D8","c","Климат водителя: установки","Climate for the driver: settings","71.220"],
+[1,"1E0","c","Климат пассажира: установки","Climate for the passenger: settings","71.221"],
+[1,"1E2","c","Кнопки панели климата","Buttons of the climate panel","71.200 71.201"],
+[1,"25C","c","Климат кабриолета","Climate programme for the convertible","71.300"],
+[1,"2A2","c","Климат на стоянке","Climate functions while parked","71.230"],
+[1,"339","c","Ответ: показ климата","Answer: climate display","CF.310"],
+[1,"172","k","Подтверждение запросов приборки","Acknowledgement of cluster requests","E0.723"],
+[1,"27C","k","Лампы переключения","Shift lights","05.C71"],
+[1,"2B8","k","Управление бортовым компьютером","Operation of the on-board computer","E0.505"],
+[1,"35A","k","Даты ТО","Service dates","E0.701"],
+[1,"39E","k","Установка даты и времени","Setting of date and time","E0.508"],
+[1,"5E2","k","Тексты Check Control, таймер, ответы на запросы сервиса, питание, профиль ключа","Check Control texts, timer, answers to service inquiries, power, key profile","C9.201 C9.208 C9.21E C9.805 C9.807 E0.501 E0.503 E0.506 E5.C05"],
+[1,"1AA","u","Отклик крутилки iDrive","Feedback of the iDrive controller","15.504"],
+[1,"228","u","Действие программируемой кнопки руля","Action of the programmable steering wheel button","10.253"],
+[1,"269","u","Настройка экрана крутилки","Display setup of the controller","E5.C31"],
+[1,"273","u","Настройка крутилки iDrive","Setup of the iDrive controller","E5.C30"],
+[1,"2CE","d","Управление экраном","Control of the screen","6F.410"],
+[1,"278","n","Дорога впереди: участки и ограничения скорости","Road ahead: segments and speed limits","CC.413"],
+[1,"27A","n","Дорога впереди, назначение не определено","Road ahead, purpose not identified","CC.415"],
+[1,"348","n","Где машина на этой дороге","Where the car is on that road","CC.416"],
+[1,"34A","n","GPS: положение","GPS: position","CC.410"],
+[1,"34C","n","Навигация, назначение не определено","Navigation, purpose not identified","CC.411"],
+[1,"34E","n","Навигация, назначение не определено","Navigation, purpose not identified","CC.412"],
+[1,"3CC","n","Дополнительные ограничения скорости","Additional speed limits","CC.417"],
+[1,"3F7","n","Класс дороги, данные карты","Road class, map data","CC.418"],
+[1,"410","n","GPS: дата","GPS: date","CD.200"],
+[1,"411","n","GPS: время","GPS: time","CD.201"],
+[1,"413","n","GPS: положение","GPS: position","CD.202"],
+[1,"415","n","GPS: дополнительные данные","GPS: additional data","CD.203"],
+[1,"3A8","g","Настройка кнопки Power","Setting of the Power button","05.C30"],
+[1,"3AA","g","Настройка ламп переключения","Setting of the shift lights","05.C05"],
+[1,"3C5","g","Настройка подвески EDC","Setting of the EDC suspension","05.C25"],
+[1,"3DE","g","Настройка климата","Setting of the climate control","71.400"],
+[1,"2C6","a","Управление телематикой","Control of telematics","DE.C24"],
+[1,"30F","a","Вызов сервиса","Service call","DF.C09"],
+[1,"313","a","Состояние автоматического вызова сервиса","State of the automatic service call","DE.510 DE.600"],
+[1,"340","h","Удалённая настройка зарядки","Remote setup of the charging","C0.C55"],
+[1,"0C1","o","Счётчик «я жив»","Alive counter","50.1F0"],
+[1,"341","o","Назначение не определено","Purpose not identified","52.C8A 52.F00"],
+[1,"3C7","o","Назначение не определено","Purpose not identified","15.C92"],
+[1,"3C8","o","Назначение не определено","Purpose not identified","15.C93"],
+[1,"402","o","Назначение не определено","Purpose not identified","D1.446"],
+[1,"403","o","Назначение не определено","Purpose not identified","D1.448"],
+[1,"406","o","Назначение не определено","Purpose not identified","D1.441"],
+[1,"408","o","Назначение не определено","Purpose not identified","D1.444"],
+[1,"436","o","Назначение не определено","Purpose not identified","DF.20A"]
+];
+  var G=[["e","Engine and gearbox","Мотор и коробка"],["m","Driving and brakes","Движение и тормоза"],["b","Body","Кузов"],["t","Tyres","Шины"],["p","Parking","Парковка"],["c","Climate","Климат"],["k","Cluster and on-board computer","Приборка и бортовой компьютер"],["w","Ignition and power","Зажигание и питание"],["u","Buttons and controls","Кнопки и органы управления"],["d","Screen and illumination","Экран и подсветка"],["n","Navigation","Навигация"],["g","Settings of the car","Настройки машины"],["a","Service and emergency call","Сервис и экстренный вызов"],["h","Hybrid and electric","Гибрид и электро"],["s","Data about the car","Паспорт машины"],["o","Not identified","Не определено"]],D=[["Reads from the car","Читает из машины"],["Can send to the car","Умеет посылать в машину"]];
+  var h=document.documentElement,b=document.querySelectorAll('[data-set]'),$=function(i){return document.getElementById(i)},q=$('q'),t=$('t'),e=$('e');
+  function el(tag,cls,s){var x=document.createElement(tag);if(cls)x.className=cls;x.textContent=s;return x}
+  e=$('d');
+  function draw(){
+    var ru=h.lang==='ru',s=q.value.trim().toLowerCase().replace(/^0x/,''),k=t.value,d=e.value,n=0,ld=-1,lg='',box=$('list');box.textContent='';
+    P.forEach(function(p){
+      if(d!==''&&p[0]!==+d||k!==''&&p[2]!==k)return;
+      if(s&&(p[1]+' '+p[ru?3:4]+' '+p[5]).toLowerCase().indexOf(s)<0)return;
+      if(p[0]!==ld||p[2]!==lg){ld=p[0];lg=p[2];box.append(el('h3','',D[ld][ru?1:0]+': '+G.find(function(g){return g[0]===lg})[ru?2:1]))}
+      n++;var x=el('div','c','');x.append(el('b','',p[1]),el('span','',p[ru?3:4]),el('small','',(ru?'Функции CIC: ':'CIC functions: ')+p[5].split(' ').join(', ')));box.append(x)});
+    $('n').textContent=(ru?'Сообщений: ':'Messages: ')+n;
+    [].forEach.call(e.options,function(o){o.textContent=o.dataset[ru?'ru':'en']});
+  }
+  function set(l){h.lang=l;b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===l)});
+    var ru=l==='ru',v=t.value;q.placeholder=ru?'Номер или слово, например 1D6':'Number or word, for example 1D6';
+    t.textContent='';t.append(new Option(ru?'Все группы':'All groups',''));G.forEach(function(x){t.append(new Option(x[ru?2:1],x[0]))});t.value=v;draw()}
+  b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.set);try{localStorage.setItem('lang',x.dataset.set)}catch(e){}})});
+  q.addEventListener('input',draw);t.addEventListener('change',draw);if(e)e.addEventListener('change',draw);
+  var l;try{l=localStorage.getItem('lang')}catch(x){}
+  if(!l)l=(navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en';
+  set(l==='ru'?'ru':'en');
+})();
+</script>
+</body>
+</html>

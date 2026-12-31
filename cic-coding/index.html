@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding of the BMW CIC</title>
+<meta name="description" content="All 590 coding items of the BMW CIC explained in English and Russian, with search.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f5f7;color:#1d2731;line-height:1.5;overflow-x:hidden}
+.page{max-width:1100px;margin:0 auto;padding:24px 16px 56px}
+html[lang=en] [data-l=ru],html[lang=ru] [data-l=en]{display:none!important}
+a{color:#1d4ed8}
+.hero{background:#111827;color:#f9fafb;border-radius:18px;padding:28px 24px;box-shadow:0 18px 40px rgba(17,24,39,.18)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.hero h1{margin:0 0 8px;font-size:34px;line-height:1.15}
+.hero p{margin:0;color:#cbd5e1;max-width:640px}
+.lang{display:flex;flex:none;border:1px solid #475569;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#cbd5e1;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#f9fafb;color:#111827}
+.card{margin-top:22px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 12px 28px rgba(15,23,42,.08)}
+h2{margin:0 0 12px;font-size:24px;color:#0f172a}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 8px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+ol,ul{margin:0 0 12px;padding-left:22px}li{margin:4px 0}
+footer{margin-top:22px;font-size:14px;color:#64748b}
+svg{display:block;width:100%;height:auto}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.types b,.types small{display:inline-block;margin-top:6px}.types small{margin-left:8px;color:#475569}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0}.pair p{margin:8px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.bar input[type=search],.bar select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #94a3b8;border-radius:10px;background:#fff;color:inherit;min-width:0}.bar input[type=search]{flex:1 1 200px}
+.bar label{display:flex;align-items:center;gap:8px;min-height:44px}.bar input[type=checkbox]{width:20px;height:20px}
+.r{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:7px 0 7px calc(var(--d)*18px);border-bottom:1px solid #e5e7eb}
+.r code{color:#475569;font-size:14px}.r small{font-size:13px;color:#475569}.r .k{flex-basis:100%;overflow-wrap:anywhere;color:#9a3412}.r.off{opacity:.6}
+h3{margin:22px 0 4px;font-size:18px}
+@media(max-width:720px){.hero h1{font-size:27px}.top{flex-direction:column-reverse}.types{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:minmax(0,1fr)}.r{padding-left:calc(var(--d)*12px)}}
+.i{padding:12px 0;border-bottom:1px solid #e5e7eb}.i code{font-size:14px;color:#0f172a;background:#eef2f7;border-radius:5px;padding:1px 6px;margin:0 6px 4px 0;display:inline-block;overflow-wrap:anywhere}
+.i p{margin:4px 0 0}.i .s{font-size:14px;color:#475569}.i .w{color:#9a3412;font-weight:600}
+.c{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-bottom:1px solid #e5e7eb}.c b{font-family:Consolas,Menlo,monospace}.c small{grid-column:2;color:#475569;overflow-wrap:anywhere}
+td code{overflow-wrap:anywhere}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:14px 0}.flow div{flex:1 1 200px;border:1px solid #cbd5e1;border-radius:12px;padding:12px}.flow small{display:block;color:#475569;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div class="top"><div>
+    <h1><span data-l="en">Coding of the CIC</span><span data-l="ru">Кодирование CIC</span></h1>
+    <p data-l="en">All 590 named items, as you see them in NCS Dummy, in plain words and with search.</p><p data-l="ru">Все 590 пунктов под теми же названиями, что и в NCS Dummy, простыми словами и с поиском.</p>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="ru" aria-pressed="false">Русский</button></div></div>
+</header>
+<section class="card">
+  <h2><span data-l="en">Before you change anything</span><span data-l="ru">Прежде чем менять</span></h2>
+  <ul>
+  <li><span data-l="en">Save the old coding first and keep it. Change one item at a time, then you see what it did.</span><span data-l="ru">Сначала сохраните старую кодировку. Меняйте по одному пункту: так видно, что на что повлияло.</span></li>
+  <li><span data-l="en">Coding shows or hides a function. It does not replace missing hardware, and other units of the car often need coding too.</span><span data-l="ru">Кодирование показывает или прячет функцию. Недостающее оборудование оно не заменит, и другие блоки машины часто тоже нужно кодировать.</span></li>
+  <li><span data-l="en"><code>aktiv</code> means on, <code>nicht_aktiv</code> means off. A dark red note marks items that are better left alone.</span><span data-l="ru"><code>aktiv</code> значит включено, <code>nicht_aktiv</code> выключено. Тёмно-красная пометка стоит у пунктов, которые лучше не трогать.</span></li>
+  <li><span data-l="en">We do not give out coding files and do not code cars.</span><span data-l="ru">Файлы кодирования мы не раздаём и машины не кодируем.</span></li>
+  </ul>
+</section>
+<section class="card">
+  <h2><span data-l="en">What a retrofit needs in the CIC</span><span data-l="ru">Что менять в CIC при дооснащении</span></h2>
+<p data-l="en">By the factory rules for an E90 with the N47 engine. Other cars can differ.</p><p data-l="ru">По заводским правилам для E90 с мотором N47. У других машин может отличаться.</p>  <table><thead><tr><th><span data-l="en">Added</span><span data-l="ru">Добавили</span></th><th><span data-l="en">Items</span><span data-l="ru">Пункты</span></th></tr></thead><tbody><tr><td><span data-l="en">Cruise control</span><span data-l="ru">Круиз-контроль</span></td><td><code>FGR</code> = aktiv</td></tr><tr><td><span data-l="en">Automatic high beam (FLA)</span><span data-l="ru">Автоматический дальний свет (FLA)</span></td><td><code>HIGH_BEAM_ASSISTANT</code> = aktiv</td></tr><tr><td><span data-l="en">Voice control</span><span data-l="ru">Голосовое управление</span></td><td><code>SVS</code> = aktiv</td></tr><tr><td><span data-l="en">Tyre pressure sensors</span><span data-l="ru">Датчики давления в шинах</span></td><td><code>RDC</code> = aktiv<br><code>RPA_CIC</code> = nicht_aktiv</td></tr><tr><td><span data-l="en">Alarm system</span><span data-l="ru">Сигнализация</span></td><td><code>DWA</code> = aktiv</td></tr><tr><td><span data-l="en">HiFi amplifier</span><span data-l="ru">Усилитель HiFi</span></td><td><code>AUDIO_SYSTEM_CIC</code> = hifi</td></tr><tr><td><span data-l="en">Top HiFi amplifier</span><span data-l="ru">Усилитель Top HiFi</span></td><td><code>AUDIO_SYSTEM_CIC</code> = top_hifi<br><code>LOGIC7_SYMBOL_C04</code> = aktiv</td></tr><tr><td><span data-l="en">Trailer coupling</span><span data-l="ru">Фаркоп</span></td><td><code>MACRO_TRAILER_COUPLING</code> = aktiv</td></tr><tr><td><span data-l="en">Seat memory</span><span data-l="ru">Память сидений</span></td><td><code>DOORLOCKING_SEATMEMORY</code> = aktiv</td></tr></tbody></table>
+</section>
+<section class="card">
+  <h2><span data-l="en">All items</span><span data-l="ru">Все пункты</span></h2>
+  <div class="bar"><input type="search" id="q" aria-label="Search"><select id="t" aria-label="Group"></select></div>
+  <p id="n" aria-live="polite"></p>
+  <div id="list"></div>
+</section>
+<section class="card">
+  <h2><span data-l="en">How sure this is</span><span data-l="ru">Насколько это точно</span></h2>
+  <ul>
+  <li><span data-l="en">The sign ≈ means that we took the meaning from the name and did not check it.</span><span data-l="ru">Знак ≈ значит, что смысл взят из названия и не проверен.</span></li>
+  <li><span data-l="en">"Read by the screen program" comes from the program of a European CIC, 9283417A, read without running it. "No" does not mean useless: sound, navigation and phone are other programs.</span><span data-l="ru">«Читает программа экрана» взято из программы европейского CIC 9283417A, без запуска. «Нет» не значит «бесполезно»: звук, навигация и телефон это другие программы.</span></li>
+  <li><span data-l="en">"Factory" means the rules by which BMW codes a new car, as we read them.</span><span data-l="ru">«Завод» это правила, по которым BMW кодирует новую машину, в нашем прочтении.</span></li>
+  <li><span data-l="en">Older CIC use the description C16 or C17, newer ones C1A. Your CIC may not have every item.</span><span data-l="ru">Старым CIC подходит описание C16 или C17, новым C1A. В вашем CIC могут быть не все пункты.</span></li>
+  <li><span data-l="en">We tried only some of the items in a car, one E90.</span><span data-l="ru">В машине мы проверяли только часть пунктов, и только на одной E90.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p><a href="../cic-can/"><span data-l="en">The CIC and the CAN bus</span><span data-l="ru">CIC и шина CAN</span></a></p>
+  <p><a href="../cic-audio-pages/"><span data-l="en">Audio pages of the CIC</span><span data-l="ru">Аудиостраницы CIC</span></a></p>
+  <p><a href="../idrive-versions/"><span data-l="en">iDrive generations</span><span data-l="ru">Поколения iDrive</span></a></p>
+  <p><a href="../"><span data-l="en">Back to E-Series CIC Plugins</span><span data-l="ru">Назад к E-Series CIC Plugins</span></a></p>
+  <p data-l="en">A hobby project. It is not made, approved or supported by BMW or any other company named here. All names belong to their owners. This page holds no BMW firmware or coding files.</p><p data-l="ru">Любительский проект. Он не создан, не одобрен и не поддерживается BMW и другими названными компаниями. Все названия принадлежат их владельцам. На странице нет прошивок и файлов кодирования BMW.</p>
+</footer>
+</div>
+<script>
+(function(){
+  /* group, keys, ru, en, note ru, note en, meaning guessed, do not touch, read by the screen program, number of keys */
+  var P=[
+[0,"OELSTANDSMENUE","Пункт «Уровень масла» в состоянии автомобиля","\"Oil level\" item in the vehicle status","Завод включает моторам с электронным измерением. Без него страница может быть пустой","Factory: engines with electronic measuring. Without it the page may stay empty",0,0,1,1],
+[0,"OELSTAND_OENS","Другой способ показа уровня масла (новые моторы)","Another way to show the oil level, newer engines","","",1,0,1,1],
+[0,"SERVICE_MENUE","Скрытое сервисное меню","Hidden service menu","","",0,0,0,1],
+[0,"ENTWICKLER_MENUE","Скрытое меню разработчика","Hidden developer menu","На езду не влияет","No effect on driving",0,0,0,1],
+[0,"ENTWICKLER_MENUE_ASIEN","То же для азиатской версии","The same for the Asian version","","",0,0,0,1],
+[0,"HDC_CIC","Помощь при спуске в списке функций","Hill descent control in the list of functions","Только полный привод","All-wheel drive only",0,0,1,1],
+[0,"HIGH_BEAM_ASSISTANT","Настройка автоматического дальнего света (FLA)","Setting of the automatic high beam (FLA)","Нужен блок FLA: сам пункт дальним светом не управляет","Needs the FLA unit; the item itself does not control the high beam",0,0,1,1],
+[0,"DAYDRIVING_LIGHT","Дневной свет в меню: всегда выкл, всегда вкл или выбор","Daytime light in the menu: always off, always on or a choice","standard = можно выбирать","standard = the driver can choose",0,0,1,1],
+[0,"WELCOME_LIGHT","Настройка «Приветственный свет»","\"Welcome light\" setting","","",0,0,1,1],
+[0,"HEADLIGHT_SETTING","Дополнительные настройки фар","Extra headlight settings","","",1,0,1,1],
+[0,"SETTINGS_TOURIST_LIGHT","Режим фар для левостороннего движения","Headlight mode for driving on the other side of the road","","",0,0,1,1],
+[0,"SETTINGS_TIP_BLINKING","Настройка тройного мигания поворотников","Setting of the triple turn signal","","",0,0,1,1],
+[0,"SETTINGS_HOMELIGHT_PERIOD","Время работы света «Проводи домой»","Duration of the pathway lighting","","",0,0,1,1],
+[0,"HELLIGKEIT_AMBILIGHT","Яркость салонной подсветки","Brightness of the ambient light","Нужен блок света с такой функцией","Needs a light module with this function",1,0,1,1],
+[0,"COLOUR_SWITCH","Выбор цвета подсветки салона","Choice of the ambient light colour","Для E84 линий Sport и xLine","For the E84 Sport and xLine",1,0,1,1],
+[0,"COLOUR_SWITCH_LINES","Набор цветов для выбора подсветки","Set of colours for that choice","Завод: только E84 с 07.2012. Без COLOUR_SWITCH почти бесполезно","Factory: E84 from 07/2012 only. Of little use without COLOUR_SWITCH",1,0,1,1],
+[0,"SETTINGS_SPIRITOFECSTASY","Фигурка Rolls-Royce","Rolls-Royce bonnet figure","Не для BMW","Not for BMW",0,0,1,1],
+[0,"RR_SPEZ_KLZ","Особенность Rolls-Royce","Rolls-Royce special","Не для BMW","Not for BMW",1,0,0,1],
+[0,"M_KEY_SETTINGS","Настройки кнопки M","Settings of the M button","Завод: только M3","Factory: M3 only",0,0,1,1],
+[0,"CIC_MDRIVE","Меню MDrive. С ним CIC забирает кнопку на руле себе","MDrive menu. With it the CIC takes a steering wheel button for itself","На нашей E90 с ним кнопка рециркуляции на руле стала листать радио и медиа. Завод включает только на M3","On our E90 the recirculation button on the wheel then switched radio and media. Factory: M3 only",0,0,1,1],
+[0,"MDRIVE_CONFIG","Одно или два меню MDrive","One or two MDrive menus","Без CIC_MDRIVE не работает","Does nothing without CIC_MDRIVE",0,0,1,1],
+[0,"MDRIVE_RUEKO","Показ MDrive на задних экранах или при возврате ≈","MDrive on the rear screens or on return","Завод: только 1M","Factory: 1M only",0,0,1,1],
+[0,"M_DIGITAL_TACHO M_DIGITAL_TACHO_EINH","Цифровая скорость для M и выбор её единиц","Digital speed for M cars and the choice of its unit","Нужна приборка с этой функцией","Needs an instrument cluster with this function",0,0,2,2],
+[0,"DSC_MENUE","Меню DSC","DSC menu","","",0,0,1,1],
+[0,"DSC_OFF_CIC","Пункт «DSC OFF» внутри настроек MDrive","\"DSC OFF\" item inside the MDrive settings","Завод: только M3. Без меню MDrive, скорее всего, ничего не даёт","Factory: M3 only. Probably does nothing without the MDrive menu",0,0,1,1],
+[0,"MOMENTDISTRIBUTION_MENU","Показ распределения момента","Display of the torque distribution","Для полного привода","For all-wheel drive",1,0,1,1],
+[0,"TRAVEL_BC","Бортовой компьютер поездки","Trip computer","","",0,0,1,1],
+[0,"ENABLE_BC2_AUTORESET","Автосброс второго бортового компьютера","Automatic reset of the second on-board computer","","",0,0,1,1],
+[0,"ONBOARDCOMPUTER_DATE","Дата в бортовом компьютере","Date in the on-board computer","","",1,0,1,1],
+[0,"VERBRAUCH_CIC","Единицы расхода: л/100 км, км/л, мили на галлон","Units of consumption: l/100 km, km/l, miles per gallon","alle_anderen = обычный выбор, л/100 км","alle_anderen = the usual choice, l/100 km",0,0,1,1],
+[0,"TYPE_OF_FUEL_0C","Какие заправки и топливо учитывать","Which filling stations and fuel to take into account","alle_kraftstoffe = все. diesel завод ставил только в США","alle_kraftstoffe = all. The factory set diesel only in the USA",0,0,0,1],
+[0,"CBS_VERSION_3_LOWER","Старая версия сервисных интервалов","Old version of the service intervals","Подходит E90, не менять","Right for the E90, leave it",0,1,1,1],
+[0,"SERVICE_HISTORY","Электронная сервисная книжка в меню","Electronic service book in the menu","Страница может быть пустой: записи должна хранить машина","The page may be empty: the car itself has to store the entries",0,0,1,1],
+[0,"SERVICE_HISTORY_WHO","Кто ведёт записи сервисной книжки","Who keeps the entries of the service book","","",1,0,0,1],
+[0,"EXTENDED_CC_MESSAGES","Подробные тексты неисправностей (Check Control)","Detailed texts of Check Control messages","","",0,0,1,1],
+[0,"IBA","Электронная инструкция по эксплуатации","Electronic owner's manual","Нужны ещё файлы самой инструкции","The files of the manual are needed too",0,0,1,1],
+[0,"NOTEPAD_CIC","Блокнот","Notepad","","",1,0,1,1],
+[0,"MMI_STATISTIK","Статистика нажатий для разработчиков","Statistics of key presses for developers","","",1,0,1,1],
+[0,"SETTINGS_INFO_DISPLAY","Настройки дисплея приборки","Settings of the cluster display","","",1,0,1,1],
+[0,"SETTINGS_LIMIT","Настройка ограничения скорости (сигнал)","Setting of the speed warning","","",0,0,1,1],
+[0,"SETTINGS_TRACTION","Настройки тяги","Traction settings","","",1,0,1,1],
+[0,"SETTINGS_DOORLOCKING","Меню настроек замков","Menu of the door lock settings","","",0,0,1,1],
+[0,"DOORLOCKING_AFTER_DRIVING","Запирание дверей после трогания","Locking of the doors after driving off","","",0,0,0,1],
+[0,"ACOUSTICAL_LOCK_CONFIRM","Сигнал при закрытии и открытии","Sound when locking and unlocking","Завод: сигнализация и США","Factory: alarm system and USA",0,0,1,1],
+[0,"COMFORT_OPENING","Комфортное открывание с ключа в меню","Comfort opening with the key, in the menu","Завод: E81, E82, E88, E89, E92, E93, но не E90. Нужен блок FRM, который это умеет","Factory: E81, E82, E88, E89, E92, E93, not the E90. Needs an FRM that can do it",0,0,1,1],
+[0,"GETRIEBETYP_CIC","Тип коробки для меню","Gearbox type for the menu","Завод на E90 не задаёт","Not set by the factory on the E90",0,0,1,1],
+[0,"EFF_DYN_SYS_CID EFF_DYN_SPORT_CID EFF_DYN_SPORT_UNIT","Страницы EfficientDynamics и спортивных приборов","EfficientDynamics pages and sport instruments","Данные дают электромоторы и машины F-серии","The data come from electric motors and F-series cars",0,0,3,3],
+[0,"HIST_GAS_CONSUMP","График расхода топлива по времени","Graph of the consumption over time","Нужны данные новых машин, на E90 их, похоже, нет","Needs data of newer cars, the E90 seems not to have them",0,0,1,1],
+[0,"HYBRID HYBRID_EFFICIENCY_GRAPHIC BEV EFF_DYN_FORECAST_HYB HIST_HYB_CONSUMP HIST_HYB_CONSUMP_SWITCH HIST_BEV_CONSUMP","Гибриды и электромобили","Hybrids and electric cars","","",0,0,7,7],
+[0,"HIST_ZOOM HIST_FDS_MODE_NAME HIST_FDS_MODE_COLOR HIST_CONSUMP_AVERAGE","Вид графика расхода","Look of the consumption graph","Без самого графика не работает","Does nothing without the graph itself",0,0,4,4],
+[0,"HIST_GAS_CONSUMP_SCALE_1 HIST_GAS_CONSUMP_SCALE_2 HIST_GAS_CONSUMP_SCALE_3 HIST_GAS_CONSUMP_SCALE_4 HIST_HYB_CONSUMP_SCALE_1 HIST_HYB_CONSUMP_SCALE_2 HIST_HYB_CONSUMP_SCALE_3 HIST_BEV_CONSUMP_SCALE_1 HIST_BEV_CONSUMP_SCALE_2 HIST_BEV_CONSUMP_SCALE_3 HIST_BEV_RECUP_SCALE_1 HIST_BEV_RECUP_SCALE_2 HIST_BEV_RECUP_SCALE_3","Шкалы графиков","Scales of the graphs","Описание C1A на CIC старого поколения показывает здесь мусор: поля лежат по другим адресам","With an older CIC the C1A description shows garbage here: the fields lie at other addresses",0,0,3,13],
+[0,"ECO_MODE ECO_MODE_CONF ECO_LIMIT ECO_ROUTE ECO_ROUTE_TEXT ECO_FDS_POPUP","Режим ECO PRO и его части","ECO PRO mode and its parts","Завод: только с ECO-менеджером. Без него мотор и климат команд не поймут","Factory: only with the ECO manager. Without it engine and climate do not understand the commands",0,0,6,6],
+[0,"ECO_TIPPS","Советы по экономичной езде","Tips for economical driving","","",0,0,1,1],
+[0,"MACRO_FDS FDS_POPUP_DEACTIVATE FDS_NAMING_MODE","Переключатель режимов езды и его окна","Driving mode switch and its windows","Есть у машин F-серии","Found in F-series cars",0,0,3,3],
+[0,"KOMBI_AR_PRES","Показ на приборке","Display in the cluster","","",1,0,0,1],
+[0,"LANGUAGE_1_3 LANGUAGE_2_3 LANGUAGE_3_3","Языки меню на выбор","Menu languages to choose from","Сработает только язык, который есть в прошивке","Only a language that the firmware contains will work",0,0,0,3],
+[0,"LANGUAGE_MASTER","Главный язык, с которого CIC начинает","Main language, the one the CIC starts with","","",0,0,0,1],
+[0,"LANGUAGE_4 LANGUAGE_5 LANGUAGE_6 LANGUAGE_7 LANGUAGE_8 LANGUAGE_9 LANGUAGE_10 LANGUAGE_11 LANGUAGE_12 LANGUAGE_13 LANGUAGE_14 LANGUAGE_15 LANGUAGE_16","Места ещё под 13 языков","Places for 13 more languages","Сработает только язык, который есть в прошивке","Only a language that the firmware contains will work",0,0,0,13],
+[0,"LANGUAGE_UPDATE","Обновление языков отдельно","Separate update of the languages","","",1,0,1,1],
+[0,"TEXTKUERZUNG","Сокращение длинных текстов","Shortening of long texts","","",1,0,0,1],
+[0,"DATUMSFORMAT_AR_ASIA","Формат даты для арабских стран и Азии","Date format for Arabic countries and Asia","","",0,0,1,1],
+[0,"MODE_HARDKEY","Что листает кнопка MODE: только радио и CD или все источники","What the MODE button steps through: radio and CD only, or all sources","more_sources = все источники","more_sources = all sources",0,0,0,1],
+[0,"FBM_NO_TOUCHSENSOR","Кнопки 1–8 без датчика касания","Buttons 1 to 8 without the touch sensor","Если включить, пропадут подсказки при касании","When active, the hints on touch are gone",1,0,1,1],
+[0,"SL01_VIDEO SL02_ES SL03_IMPORT_EXPORT SL04_PIA SL05_KONTAKTE_EDIT SL08_NUMMEREINGABE SL09_BT_PAIRING SL10_ASSIST_PANNENHILFE SL11_BMW_ONLINE SL12_BMW_INTERNET SL13_ZIELEINGABE_SPELLER SL14_ZIELEINGABE_KARTE SL15_TRIPPLANER SL16_NAVI_POI_SUCHE SL17_ASIA_NAVI_POI SL18_ASIA_SEARCH SL19_ASIA_SETTINGS SL20_RESERVE","Запрет отдельных функций на ходу: видео, экспорт, контакты, набор номера, сопряжение, интернет, ввод адреса и так далее","Lock of single functions while driving: video, export, contacts, dialling, pairing, internet, address input and so on","aktiv = функция на ходу недоступна","aktiv = the function is not available while driving",0,0,7,18],
+[0,"SL06_IBA_1 SL07_IBA_2 SL21_IBA_3","Запрет электронной инструкции на ходу","Lock of the electronic manual while driving","","",0,0,3,3],
+[1,"SPEEDLOCK_X_KMH_MIN_C0E SPEEDLOCK_X_KMH_MAX_C0E","Скорости, на которых видео снова включается и отключается","Speeds at which video switches on again and off","Завод: 3 км/ч. Видео перед водителем на ходу опасно и во многих странах запрещено","Factory: 3 km/h. Video in front of the driver is dangerous while driving and forbidden in many countries",0,1,0,2],
+[1,"SPEEDLOCK_FREISCHALTMENU","Меню, где блокировку видео снимают вручную","Menu to lift the video lock by hand","","",0,0,1,1],
+[1,"VIDEO_NUR_MIT_HANDBREMSE","Видео только с затянутым ручником","Video only with the handbrake on","Завод: США, Канада, Англия, Австралия","Factory: USA, Canada, UK, Australia",0,0,1,1],
+[1,"ENT_VIDEO_VORNE_GESPERRT","Полный запрет видео на переднем экране","Video on the front screen locked completely","","",0,0,1,1],
+[1,"CDMM_VIDEO_C0B","Видео в мультимедиа","Video in multimedia","","",0,0,1,1],
+[2,"NAVI_VARIANTE","Регион навигации","Region of the navigation","ece = Европа. Другой регион ждёт другую прошивку и карты","ece = Europe. Another region expects other firmware and maps",0,1,1,1],
+[2,"SYSTEM_GPS_RECEIVER GYRO_INTERN","Встроенный GPS и гироскоп","Built-in GPS and gyroscope","Не трогать","Leave it",0,1,1,2],
+[2,"NAVI_SHOW_GEOCORDINATES","Показ координат","Display of the coordinates","","",0,0,1,1],
+[2,"NAVI_MAPMODE_AUTOMATIC","Автоматический выбор вида карты","Automatic choice of the map view","","",1,0,1,1],
+[2,"NAVI_ROAD_PREVIEW","Предпросмотр дороги по маршруту","Preview of the road along the route","","",1,0,1,1],
+[2,"NAVI_ROUTE_STUDY","Просмотр маршрута заранее","Look through the route in advance","Завод: азиатские версии","Factory: Asian versions",1,0,1,1],
+[2,"NAVI_ROUTE_RECORD","Запись проеханного маршрута","Recording of the driven route","Завод давал её старым CIC и убрал у новых","The factory gave it to older CIC and removed it from newer ones",0,0,1,1],
+[2,"NAVI_TRIP_IMPORT NAVI_TRIP_EXPORT","Поездки с флешки и на флешку","Trips from and to a USB stick","","",0,0,2,2],
+[2,"NAVI_DEST_IMPORT NAVI_DEST_EXPORT","Цели с флешки и на флешку","Destinations from and to a USB stick","Завод: азиатские версии","Factory: Asian versions",0,0,2,2],
+[2,"NAVI_MYPOI_IMPORT_C0D NAVI_MYPOI_EXPORT","Свои точки с флешки и на флешку","Own points of interest from and to a USB stick","","",0,0,1,2],
+[2,"NAVI_POSITION_MENU","Страница «Моё положение»","\"My position\" page","Завод: машины с простой навигацией","Factory: cars with the simple navigation",0,0,1,1],
+[2,"NAVI_2D_MAP_OPTIONS NAVI_3D_MAP_OPTIONS_C0F MAP_SCROLL_3D NAVI_MAPSCROLL_LIGHTBEAM","Настройки 2D- и 3D-карты и вид при прокрутке","Settings of the 2D and 3D map and the view while scrolling","","",0,0,4,4],
+[2,"NAVI_PFEILANSICHT NAVI_MAP_ARROWVIEW","Вид «стрелками»","Arrow view","","",0,0,2,2],
+[2,"NAVI_KREUZUNGSZOOM BMAP_JUNCTION_VIEW","Увеличение и картинки развязок","Zoom on junctions and pictures of junctions","","",0,0,1,2],
+[2,"JUNCTION_VIEW_HUD","Развязки на проекции","Junctions in the head-up display","Нужна проекция","Needs a head-up display",0,0,0,1],
+[2,"NAVI_SPLIT_GUIDINGPOPUP NAVI_FULL_GUIDINGPOPUP","Окно манёвра в разделённом и полном экране","Window with the next turn in split and full screen","Второй пункт завод ставит простой навигации","The factory sets the second item for the simple navigation",0,0,2,2],
+[2,"NAVI_RNC_MAINMAP_TEXT TIMER_VOLLBILDKARTE","Сколько держатся подписи и полная карта","How long labels and the full map stay","permanent = постоянно","permanent = always",0,0,1,2],
+[2,"GUIDING_TIMING_KM GUIDING_TIMING_MLS GUIDING_TIMING","Когда показывать манёвры, в км и милях","When turns are announced, in km and miles","","",0,0,0,3],
+[2,"GUIDING_KOMBI_HUD COMINGSTREET_KOMBI_HUD KOMBIGUIDING_SCHALTBAR","Подсказки манёвра на приборке и проекции","Turn directions in the cluster and head-up display","","",0,0,1,3],
+[2,"ALTERNATIV_ROUTEN","Другие варианты маршрута","Alternative routes","","",0,0,1,1],
+[2,"AVOID_VIGNETTE_0A","Объезд дорог, где нужна виньетка","Avoid roads that need a vignette","","",0,0,1,1],
+[2,"ONE_SHOT_DEST_INPUT_C0D","Ввод адреса одной строкой","Address input in one line","","",0,0,0,1],
+[2,"NAVI_FUELSTOP_PROPOSAL","Предложить заправку при малом остатке","Offer a filling station when fuel is low","","",0,0,1,1],
+[2,"NAVI_TRAFFIC_INFO_MAP","Пробки на карте","Traffic on the map","","",0,0,1,1],
+[2,"NAVI_MECCA_INDICATOR","Стрелка на Мекку","Arrow towards Mecca","","",0,0,1,1],
+[2,"NAVI_USE_WHILE_UPDATE","Навигация работает во время обновления карт","Navigation works during a map update","","",0,0,0,1],
+[2,"NAVI_FLEET_MODE","Режим для автопарка","Mode for car fleets","","",1,0,0,1],
+[2,"NAVI_POI_ONLINE_SEARCH","Поиск точек в сети: своя страница или браузер","Online search for points: own page or browser","Без интернета не работает","Does not work without internet",0,0,1,1],
+[2,"POI_DETAILS GUIDED_TOURS ROUTEN_ID_GUIDEDTOURS","Подробности точек и готовые туры","Details of points and ready-made tours","","",0,0,3,3],
+[2,"ETC","Электронная оплата дорог в зеркале","Electronic toll in the mirror","Японский рынок","Japanese market",0,0,1,1],
+[3,"SVS","Голосовое управление","Voice control","Нужны микрофон и язык голоса в прошивке","Needs a microphone and a voice language in the firmware",0,0,1,1],
+[3,"DEFAULT_SVS_DIALOG","Короткий или обычный диалог голоса","Short or normal voice dialogue","Без SVS не важно","Does not matter without SVS",0,0,1,1],
+[3,"SYSTEM_TTS","Чтение текста вслух","Reading texts aloud","","",0,0,1,1],
+[3,"SPRECHERWAHL1 SPRECHERWAHL2 SPRECHERWAHL3","Голос навигации для трёх языков","Voice of the navigation for three languages","weiblich = женский, maennlich = мужской. Мужской есть не для каждого языка","weiblich = female, maennlich = male. Not every language has a male voice",0,0,0,3],
+[3,"VOICE_LANGUAGE_RR_US","Голос для Rolls-Royce в США","Voice for Rolls-Royce in the USA","","",0,0,0,1],
+[4,"CDMM_USB","USB как источник в самом CIC","USB as a source in the CIC itself","","",0,0,0,1],
+[4,"CDMM_USB_AUDIO_SINGLE","Музыка с одного USB через Combox","Music from one USB port through the Combox","Побочный эффект на нашей машине: передний AUX начинает искать Combox. Помогло RSE_3 = rse_mid_rueko","Side effect in our car: the front AUX starts to look for a Combox. RSE_3 = rse_mid_rueko helped",0,0,1,1],
+[4,"CDMM_USB_AUDIO_DOUBLE_0B","То же с двумя портами USB","The same with two USB ports","Завод: Combox и держатель телефона","Factory: Combox and phone cradle",0,0,1,1],
+[4,"CDMM_USB_AUDIO_AZ_SEARCH","Поиск по буквам на USB","A to Z search on USB","","",0,0,1,1],
+[4,"CDMM_USB_COVER_ART","Обложки с USB","Covers from USB","","",0,0,1,1],
+[4,"PICTURE_ALBUM_ARTS_0B","Обложки через Combox","Covers through the Combox","Завод ставит вместе с Combox и USB","Factory: with Combox and USB",0,0,0,1],
+[4,"CDMM_USB_HMI","Старый или новый вид USB-меню","Old or new look of the USB menu","Завод с USB после 03.2011 ставит new. Мы new ещё не запускали","Factory: new, with USB after 03/2011. We have not run new yet",0,0,1,1],
+[4,"CDMM_USB_COMPOSER_IPOD CDMM_USB_COMPOSER_MTP","Сортировка по композиторам","Sorting by composer","Завод включает вместе с USB","Factory: with USB",0,0,2,2],
+[4,"CDMM_USB_POD_BOOK","Подкасты и аудиокниги","Podcasts and audio books","Завод включает вместе с Combox и USB","Factory: with Combox and USB",0,0,0,1],
+[4,"CDMM_USB_VIDEO","Видео с USB","Video from USB","Завод: BMW Apps и держатель телефона. Видео идёт через Combox","Factory: BMW Apps and phone cradle. The video comes through the Combox",0,0,1,1],
+[4,"CDMM_BLUETOOTH_AUDIO","Музыка по Bluetooth","Music by Bluetooth","Нужна для нашего плагина Bluetooth","Needed for our Bluetooth plugin",0,0,1,1],
+[4,"CDMM_BT_DATABASE","База песен по Bluetooth","Song database by Bluetooth","","",1,0,0,1],
+[4,"CDMM_AUX_HU","Обычный аналоговый AUX","Normal analogue AUX","Завод выключает его при USB","The factory switches it off when USB is present",0,0,0,1],
+[4,"CDMM_ES EXT_MUSIC_MANAGEMENT","Музыкальная коллекция на диске и управление ею","Music collection on the hard disk and its management","","",0,0,1,2],
+[4,"CDMM_ES_ALBUM_INFO","Сведения об альбоме в коллекции","Album information in the collection","","",0,0,1,1],
+[4,"CDMM_DVD_SINGLE CDMM_DVD_AOP_AUTOMATIC","Привод DVD и автозапуск DVD","DVD drive and DVD autoplay","","",0,0,1,2],
+[4,"CDMM_CHANGER_3 MMC_CIC MMC_VARIANTE","CD- и DVD-чейнджер","CD and DVD changer","Нужен чейнджер","Needs a changer",0,0,1,3],
+[4,"CDMM_PERSONALRADIO","Персональное радио","Personal radio","","",1,0,1,1],
+[4,"LOGIC7_SYMBOL_C04","Значок Logic7","Logic7 icon","Только с усилителем Logic7","Only with the Logic7 amplifier",0,0,1,1],
+[4,"HIGH_END_AUDIO_MENUE","Меню звука высшего класса","Sound menu of the high-end system","Только с таким усилителем","Only with that amplifier",0,0,1,1],
+[4,"AREA_CODE_DVD","Регион DVD","DVD region","2 = Европа и Турция","2 = Europe and Turkey",0,0,0,1],
+[4,"MULTICHANNEL_MMC_DVD DVDAUDIO_AOP DVDVIDEO_AOP MULTICHANNEL_CIC","Многоканальный звук с DVD","Multichannel sound from DVD","Нужен усилитель","Needs an amplifier",0,0,0,4],
+[4,"TVM_VARIANTEN","Тип ТВ- или видеомодуля","Type of the TV or video module","Проверьте, не через этот модуль ли идёт камера, прежде чем менять","Check first whether your camera comes through this module",0,0,1,1],
+[4,"CDMM_TV_FOLLOWING CDMM_TV_AUTOSTORE CDMM_TV_PRESETLIST CDMM_TV_AUDIOTRACE CDMM_TV_EPG CDMM_TV_BML CDMM_TV_TELETEXT","Функции ТВ-тюнера","Functions of the TV tuner","Без ТВ-модуля не работают","Do nothing without the TV module",0,0,7,7],
+[4,"RSE_3","Задние экраны","Rear screens","rse_mid_rueko вернуло нам рабочий AUX, но в меню появляется «Задний AUX»","rse_mid_rueko gave us a working AUX back, but the menu then shows a rear AUX",0,0,1,1],
+[4,"FONDLOCK_POPUP_TIMESPAN RSE_BRIGHTNESS","Блокировка и яркость задних экранов","Lock and brightness of the rear screens","Нужны задние экраны","Needs rear screens",0,0,1,2],
+[4,"ENT_CHANNELBUFFER ENT_ITEM_UPDATE_COUNT ENT_QUERY_CHANNEL ENT_MANAGED_CHANNEL ENT_TEMPORARY_CHANNEL ENT_MAX_NUMBER_FAVOURIES","Внутренние размеры списков","Internal sizes of lists","Вариант один, менять нечего","Only one option, nothing to change",0,0,0,6],
+[4,"ENT_ONLINE","Развлечения из сети","Entertainment from the net","","",1,0,0,1],
+[4,"ENT_HUDRIVE_INSTALLED","Привод и диск установлены","Drive and hard disk are installed","","",0,0,1,1],
+[5,"REMOTE_HMI","Допуск приложений и плагинов в меню","Lets apps and plugins into the menu","Нужен для наших плагинов","Needed for our plugins",0,0,1,1],
+[5,"A4A A4A_REMOTE_APPS","BMW Apps и приложения с телефона","BMW Apps and apps from the phone","Завод ставит вместе с BMW Apps","Factory: with BMW Apps",0,0,2,2],
+[5,"TERMINAL_UI","Интерфейс для подключённого устройства","Interface for a connected device","Завод: BMW Apps и держатель телефона","Factory: BMW Apps and phone cradle",1,0,1,1],
+[5,"CONNECTED_DRIVE","Раздел ConnectedDrive","ConnectedDrive section","Завод: навигация с телефоном Business или BMW Apps","Factory: navigation with Business phone or BMW Apps",0,0,1,1],
+[5,"ENABLE_SW_INFO_REQUEST_14","Запрос сведений о версии","Request for version information","Видимого эффекта не нашли","We found no visible effect",1,0,1,1],
+[5,"MAXGLOBALREMOTECOMMANDS MAXLOCALREMOTECOMMANDS","Ограничения числа команд приложений","Limits of the number of app commands","","",0,0,0,2],
+[5,"IPD_BEHANDLUNG","Смысл не установлен","Meaning not identified","Не трогать","Leave it",0,1,0,1],
+[5,"ROTATION_WERTE_EINHEITEN","Порядок значений и единиц","Order of values and units","","",1,0,0,1],
+[5,"NANP_FORMAT","Запись телефонов по-североамерикански","Phone numbers in North American style","","",0,0,1,1],
+[5,"HEADUP_DISPLAY HUD_POSITION HUD_ACTIVATION HUD_M HUD_ROTATION HUD_DISTANCE_INFO HUD_TURNSIGNAL","Проекция на стекло","Head-up display","Нужна проекция","Needs a head-up display",0,0,7,7],
+[5,"BASIS_KOMBI_MMI_LIST","Списки радио и телефона на приборке","Radio and phone lists in the cluster","","",0,0,1,1],
+[5,"SECONDARY_HFP","Второй телефон для звонков","Second phone for calls","Завод ставит с Combox","Factory: with Combox",0,0,1,1],
+[5,"NIGHTVISION_1 MACRO_NIVI NIVI_2_OBJ_DETETECTION NVC MACRO_NIVICAM_LDISCLAIMER","Ночное видение","Night vision","Нужна камера","Needs the camera",0,0,4,5],
+[6,"MACRO_PDC","Картинка парктроника","Picture of the parking distance control","","",0,0,1,1],
+[6,"PDC_SENSOR_VORN PDC_SENSOR_HINTEN","Сколько датчиков рисовать","How many sensors to draw","kein_sensor или 4_sensoren","kein_sensor or 4_sensoren",0,0,1,2],
+[6,"PDC_DIRECTION","Расположение картинки парктроника","Placement of the parking picture","Видимо, меняется только вид","Seems to change only the look",0,0,1,1],
+[6,"MACRO_REARVIEW","Камера заднего вида","Rear view camera","","",0,0,1,1],
+[6,"RVC_CIC","С какого видеовхода брать камеру","Video input of the camera","wert_23 = заводской вход камеры на E90","wert_23 = factory input of the camera on the E90",0,0,0,1],
+[6,"SIDE_VIEW_CAMERA_0A TVC","Входы боковой и верхней камеры","Inputs of the side and top view cameras","Без этих камер не нужно","Not needed without these cameras",0,0,0,2],
+[6,"MACRO_SIDEVIEW MACRO_PDC_TOPVIEW","Боковой вид и вид сверху","Side view and top view","Нужны камеры","Needs the cameras",0,0,2,2],
+[6,"MACRO_L6_PARKMENU","Парковочное меню нового вида","Parking menu of the newer look","Завод: E84","Factory: E84",0,0,1,1],
+[6,"MACRO_PMA","Помощник парковки","Parking assistant","Нужен блок","Needs the unit",0,0,1,1],
+[6,"MACRO_CAM_LEGALDISCLAIMER EARLY_VIDEO_LEGALDISCL","Предупреждение поверх камеры","Warning text over the camera picture","kein_ld = без текста","kein_ld = no text",0,0,1,2],
+[6,"LEGAL_DISCLAIMER_TIME","Предупреждение при запуске CIC","Warning when the CIC starts","kein_ld = без текста","kein_ld = no text",0,0,1,1],
+[6,"VIDEO_WATCHDOG_SIDEVIEW VIDEO_WATCHDOG_REARVIEW VIDEO_WATCHDOG_TOPVIEW VIDEO_WATCHDOG_NIGHTVISIO","Контроль пропажи картинки с камеры","Detects a lost camera picture","","",0,0,0,4],
+[6,"TVC_WIDTH_0C","Ширина картинки верхней камеры","Width of the top view picture","","",0,0,0,1],
+[6,"TV HU_INTERNAL_VIDEO_PLAYBK AUX1 YC_AUX1 RGB_YUV_AUX1 AUX4 YC_AUX4 MMS","Номера видеовходов: ТВ, DVD, AUX","Numbers of the video inputs: TV, DVD, AUX","Неверный номер = чёрный экран","A wrong number = black screen",0,1,0,8],
+[6,"RSE_INTERNAL_VIDEO_PLAYBK AUX2_INTEGRATED_IN_RSE AUX3_IN_RSE_RIGHT_SCREEN","Видеовходы задних экранов","Video inputs of the rear screens","Нужны задние экраны","Needs rear screens",0,0,0,3],
+[6,"MACRO_TRAILER_COUPLING","Фаркоп","Trailer coupling","","",0,0,1,1],
+[7,"FGR","Обычный круиз-контроль","Normal cruise control","Завод ставит только по заказу круиза","Factory: only when cruise control was ordered",0,0,1,1],
+[7,"DCC ACC_CIC ACC_SGN","Круиз с торможением и адаптивный","Cruise control with braking and adaptive cruise control","Нужны свои блоки","Needs its own units",0,0,2,3],
+[7,"RPA_CIC","Контроль шин по датчикам ABS","Tyre monitoring by the ABS sensors","Заводской вариант для машины без датчиков давления","Factory choice for a car without pressure sensors",0,0,1,1],
+[7,"RDC RDC_SAFETY","Датчики давления в колёсах","Tyre pressure sensors","Нужны датчики и блок. Вместе с RPA не ставить","Needs sensors and the unit. Not together with RPA",0,0,2,2],
+[7,"SPEEDLIMIT_INFO","Показ ограничений скорости","Display of speed limits","Завод на E90 не ставил: нужна камера знаков","Never set on the E90: needs the camera for signs",0,0,1,1],
+[7,"LANE_CHANGE_WARNING LANE_DEPARTURE_WARNING","Контроль слепых зон и полосы","Blind spot and lane warning","Нужны датчики","Needs sensors",0,0,2,2],
+[7,"BRAKE_ASSISTENT BRAKE_ASSISTENT_3 BRAKE_ASSISTANT_CONF BRAKE_ASSISTANT_FCW BRAKE_ASSISTANT_CCM","Предупреждение о столкновении","Collision warning","Нужен радар","Needs the radar",0,0,4,5],
+[7,"SMG DKG_CIC EDC_CIC","Коробки SMG и DKG, подвеска EDC","SMG and DKG gearboxes, EDC suspension","Нужно само оборудование","Needs the hardware",0,0,3,3],
+[7,"DWA","Сигнализация","Alarm system","Нужен блок","Needs the unit",0,0,0,1],
+[7,"SCHNEEKETTENERKENNUNG","Режим цепей противоскольжения","Snow chain mode","","",0,0,1,1],
+[7,"KOMBI_CIC","Тип приборки","Type of the cluster","От него зависят списки на приборке","The lists in the cluster depend on it",0,0,1,1],
+[7,"DOORLOCKING_SEATMEMORY BACKDOOR_OPENINGANGLE ACTIVE_BACKREST_ADJ","Память сидений, угол багажника, активная спинка","Seat memory, opening angle of the boot, active backrest","Нужно само оборудование","Needs the hardware",0,0,3,3],
+[7,"DOOR_LOCKING_SELECTABLE","Выбор, какие двери открывать","Choice of which doors open","","",0,0,1,1],
+[7,"USB_AVAILABLE","USB-порт есть","There is a USB port","","",0,0,1,1],
+[7,"DISPLAY_VARIANTE","Размер экрана","Size of the screen","Не менять: собьётся изображение","Leave it: the picture goes wrong",0,1,1,1],
+[7,"DEBOUNCE_KOMBI_BASIS","Задержка обмена с приборкой","Delay in the exchange with the cluster","Вариант один","Only one option",0,0,0,1],
+[7,"AUDIO_REMOTE_CONTROL","Пульт управления аудио","Audio remote control","Для задних экранов","For the rear screens",0,0,1,1],
+[8,"IHKA_VARIANTE","Тип климата","Type of the climate control","ihka_l2 = заводской для E90","ihka_l2 = factory for the E90",0,0,0,1],
+[8,"HVAC_AUTOMATIC_INTENSITY HVAC_INDEPENDENT_AIR","Сила автоматики и раздельный поток слева и справа","Strength of the automatic mode, separate air left and right","Завод ставит с большим климатом","Factory: with the large climate control",0,0,2,2],
+[8,"HVAC_AIRLAMINATION_DRV HVAC_AIRLAMINATION_CODRV","Температура верхнего потока в меню","Temperature of the upper air flow in the menu","","",0,0,2,2],
+[8,"HVAC_POPUP_AIRDISTR HVAC_POPUP_AUTO_TOGGLE HVAC_POPUP_SEATCLIMATE","Всплывающие окна климата","Pop-up windows of the climate control","","",0,0,3,3],
+[8,"HVAC_INDEPENDENT_HEATING CLIMATE_ACT_ONE_TIMER","Автономный отопитель и таймер","Auxiliary heating and timer","Нужен отопитель","Needs the heater",0,0,2,2],
+[8,"HVAC_CABRIO HVAC_FOND_ACTIVATION","Кабриолет и задний климат","Convertible and rear climate control","Нужно само оборудование","Needs the hardware",0,0,2,2],
+[8,"HVAC_SEATVENTILATION_FRNT HVAC_SEATVENTILATION_FOND HVAC_SEATHEAT_DISTR_FRONT HVAC_SEATHEAT_DISTR_FOND HVAC_SEATCLIMATE_LED","Вентиляция и подогрев сидений в меню","Seat ventilation and heating in the menu","Нужны такие сиденья","Needs such seats",0,0,3,5],
+[8,"HVAC_MSA_EFFICIENCY","Климат при остановленном моторе (старт-стоп)","Climate control while the engine is stopped (start-stop)","","",1,0,1,1],
+[9,"FBM_SELECTION","Сколько кнопок на панели","How many buttons the panel has","","",0,0,1,1],
+[9,"FBM_ENT FBM_NAVI FBM_IBA FBM_MENUJUMPS FBM_OTHER","Что можно сохранить на кнопки: радио, цели, инструкцию, пункты меню","What can be stored on the buttons: radio, destinations, manual, menu items","","",0,0,5,5],
+[9,"FBM_TEL","Телефонные номера на кнопки","Phone numbers on the buttons","Завод ставит с телефоном","Factory: with a phone",0,0,1,1],
+[9,"FBM_SHORT_INFO FBM_DETAILED_INFO","Подсказка при касании кнопки","Hint when a button is touched","","",0,0,2,2],
+[9,"FBM_DEFAULT","Заводские назначения кнопок","Factory assignment of the buttons","","",0,0,1,1],
+[10,"AUDIO_SYSTEM_CIC","Тип аудиосистемы","Type of the audio system","Менять только вместе с усилителем: меняется обработка звука","Change only together with the amplifier: the sound processing changes",0,0,1,1],
+[10,"AUDIO_SYSTEM_VAR","Вариант системы, например Harman Kardon","Variant of the system, for example Harman Kardon","","",0,0,0,1],
+[10,"AUDIO_OFFSET","Подстройка громкости внешнего источника","Volume adjustment of an external source","Завод ставит с Combox и USB","Factory: with Combox and USB",0,0,1,1],
+[10,"VOL_MAX_ON VOL_MAX_ON_RSE MAX_VOL_STEP_RSE","Предел громкости при включении","Limit of the volume when switching on","","",0,0,0,3],
+[10,"MUTE_PIN_BEHAVIOUR MUTE_PIN_SOURCE","Вход приглушения звука","Input that mutes the sound","Завод: спецмашины","Factory: special vehicles",0,0,0,2],
+[10,"TIME_DIST_SAME_PRIO_3 TIME_OUT_GONG_3","Паузы между гонгами","Pauses between gongs","Вариант один","Only one option",0,0,0,2],
+[10,"AUDIO_SIGNAL_ROUTING_CIC","Внутренняя маршрутизация звука","Internal routing of the sound","Не трогать","Leave it",1,1,0,1],
+[10,"EXCL_MULTICHANN_FRONT_DVD EXCL_MULTICHANNL_REAR_DVD EXCL_MULTICHANNEL_MMC EXCL_MULTICHANNEL_TV","Отключение многоканального звука по источникам","Multichannel sound off, by source","","",0,0,0,4],
+[10,"GRACENOTES_ACCESS","Как читать базу названий песен","How the database of song titles is read","","",0,0,0,1],
+[11,"RADIO_COUNTRY FM_DEEMPHASIS","Радиорегион и его фильтр","Radio region and its filter","ece = Европа и Турция","ece = Europe and Turkey",0,0,1,2],
+[11,"AF_FUNKTION FOLLOWING_AVAILABLE","Переход на другую частоту той же станции","Switch to another frequency of the same station","","",0,0,0,2],
+[11,"PU_0909","Поведение с сентября 2009","Behaviour from September 2009","","",0,0,0,1],
+[11,"ANZEIGE_FREQ","Показ частоты вместо имени станции","Frequency instead of the station name","Завод: США","Factory: USA",0,0,1,1],
+[11,"CHECKBOX_TP","Включатель дорожных объявлений","Switch for traffic announcements","","",0,0,1,1],
+[11,"FM_BAND_MW FM_BAND_KW FM_BAND_LW_0C RADIO_AM_LW","Средние, короткие и длинные волны","Medium, short and long wave","","",0,0,1,4],
+[11,"RADIO_DAB RADIO_DAB_VARIANTEN DAB_LAENDERVARIANTEN DAB_STANDARD DAB_BAND DAB_DABFOLLOWING FOLLOWING_DAB_FM DAB_FOLLOWING_CHECKB_HMI HMI_FUER_DAB_DMB DMB_MAX_FRAMERATE","Цифровое радио DAB","Digital radio DAB","Нужен тюнер DAB","Needs a DAB tuner",0,0,6,10],
+[11,"RADIO_IBOC RADIO_WEATHERBAND RADIO_SDARS SDARS_IN_EXBOX SDARS_REPLAY_AUTOMATIC TIME_LAG_IMG_CIC TIME_LAG_IDG_CIC","Американское радио: HD, погода, спутник","American radio: HD, weather, satellite","Нужен тюнер США","Needs the US tuner",0,0,5,7],
+[12,"TI_TMC","Пробки по радио (TMC)","Traffic by radio (TMC)","","",0,0,0,1],
+[12,"TI_CA_TMC TI_DAB_TMC TI_TPEG TI_CA_TPEG_C0B TPEG_TAP","Платные и цифровые источники пробок","Paid and digital traffic sources","Нужны подписка или DAB","Needs a subscription or DAB",0,0,1,5],
+[12,"TI_VICS","Пробки Японии","Traffic in Japan","","",0,0,1,1],
+[12,"TI_VINFO_C0B","Сведения о дорожных сообщениях","Details of traffic messages","","",0,0,1,1],
+[12,"TI_TMC_REGIONAL TI_FALLBACK_DISABLED TI_USE_COMBI_DISABLED","Правила выбора источника пробок","Rules for the choice of the traffic source","","",0,0,0,3],
+[12,"TI_DETOUR_BUTTON_DISABLED TI_POPUPS_DISABLED","Спрятать кнопку объезда и окна сообщений","Hide the detour button and the message windows","TI_POPUPS_DISABLED поможет, если окна мешают","TI_POPUPS_DISABLED helps if the windows annoy you",0,0,1,2],
+[12,"TI_CAT_DEFAULT_WEATHER TI_CAT_DEFAULT_FLOW TI_CAT_DEFAULT_FORECAST TI_CAT_DEFAULT_INCIDENTS TI_CAT_DEFAULT_ROADWORKS TI_CAT_DEFAULT_CLOSED TI_CAT_DEFAULT_PARK_PUBL TI_CAT_DEFAULT_ONROUTE","Какие виды сообщений включены сначала","Kinds of messages that are on at first","","",0,0,0,8],
+[12,"TI_CAT_VMAP_WEATHER TI_CAT_VMAP_PARK_PUBL TI_CAT_VMAP_ONROUTE TI_CAT_VMAP_FLOW TI_CAT_VMAP_FORECAST TI_CAT_VMAP_INCIDENTS TI_CAT_VMAP_ROADWORKS TI_CAT_VMAP_CLOSED","Какие виды сообщений можно выбрать для карты","Kinds of messages that can be chosen for the map","","",0,0,0,8],
+[13,"PHONE_TYPE_C0B","Какой телефонный блок в машине","Which phone unit the car has","combox нужен для наших плагинов. Без них и без Combox меню будет ждать блок","combox is needed for our plugins. Without them and without a Combox the menu waits for the unit",0,0,1,1],
+[13,"API_TYPE","Через что идёт музыка с устройства","Where music from a device comes through","Завод с Combox и USB ставит combox","Factory: combox, with Combox and USB",0,0,1,1],
+[13,"API_MTP_EIN_AUS_CIC API_IPOD_EIN_AUS_CIC","Телефоны MTP и iPod","MTP phones and iPod","","",0,0,0,2],
+[13,"MICROPHONE_0A","Где микрофон","Where the microphone is","Завод ставит его только без Combox: иначе микрофон подключён к Combox","Factory: only without a Combox, otherwise the microphone belongs to the Combox",0,0,0,1],
+[13,"MICROPHONE_SENSITIVITY","Уровень микрофона: l4 или l6","Microphone level: l4 or l6","Завод: l4_mic","Factory: l4_mic",0,0,0,1],
+[13,"MIC_OVER_MOST","Микрофон приходит от другого блока","The microphone comes from another unit","Завод: с Combox или ULF","Factory: with Combox or ULF",0,0,0,1],
+[13,"PHONE_SMS PHONE_MPC PHONE_CONFERENCE_CALL PHONE_ALL_INC_CALLS_LIST VCARD_OVER_MOST_CIC","SMS, несколько звонков, конференция, список входящих, визитки","SMS, several calls, conference, list of incoming calls, business cards","Завод ставит с Combox","Factory: with Combox",0,0,4,5],
+[13,"PHONE_SMS_READ_OUT_BUTTON EMAIL_READ_OUT_BUTTON","Кнопка «прочитать вслух»","\"Read aloud\" button","","",0,0,2,2],
+[13,"PHONE_RSE PHONE_RESPONSE_HOLD PHONE_OBJPUSH_MENUE","Телефон сзади, удержание звонка, приём файлов","Phone in the rear, holding a call, receiving files","","",0,0,3,3],
+[13,"MESSAGE_FILTER","Фильтр сообщений","Message filter","Завод ставит с Combox","Factory: with Combox",0,0,1,1],
+[13,"MACRO_PIM PIM_OVERVIEW PIM_CROSS_USE PIM_ADR_VALID PIM_TTS PIM_DRIVING_TEXT_LENGTH","BMW Office: письма, календарь, задачи","BMW Office: mail, calendar, tasks","MACRO_PIM завод включает с Combox, данные приходят от него","Factory: MACRO_PIM with a Combox, which also delivers the data",0,0,3,6],
+[13,"MUTE_BUTTON","Кнопка отключения микрофона","Button to mute the microphone","Завод ставит с Combox","Factory: with Combox",0,0,1,1],
+[13,"FUNCTIONALITY_VIEWER","Список возможностей телефона","List of what the phone can do","Завод ставит с Combox","Factory: with Combox",0,0,1,1],
+[13,"SECURE_SIMPLE_PAIRING","Сопряжение по сравнению кода","Pairing by comparing a code","Зависит от телефонного блока","Depends on the phone unit",0,0,1,1],
+[13,"ADRESSBOOK PHONEBOOK_NAME_ORD P_BOOK_NAME_DISPL_ORD PHONEBOOK_CACHING PB_DOWNLOAD_PRIORITY EXTERNAL_CALL_LISTS","Телефонная книга: порядок имён, загрузка, списки звонков","Phone book: order of names, download, call lists","","",0,0,3,6],
+[13,"SINGLE_OR_MULTILINK","Несколько телефонов сразу","Several phones at once","","",0,0,1,1],
+[13,"BT_MODUL_ON_OFF A2DP_PROFILE AUDIO_PLAYER_ON_OFF PAN_PROFILE DUN_PROFILE BT_DATA_SERVICE","Bluetooth внутри CIC: музыка, интернет","Bluetooth inside the CIC: music, internet","Завод не включает даже с Combox. Музыка по Bluetooth работает не от них","Not set by the factory even with a Combox. Bluetooth music does not depend on them",0,0,0,6],
+[13,"RINGTONE_CIC INBAND_RINGING","Мелодия звонка и мелодия телефона","Ring tone and ring tone of the phone","","",0,0,0,2],
+[13,"BT_PHONE_INSTANCE_ID NAD_PHONE_INSTANCE_ID ECALL_INSTANCE_ID_0A TELEMATIC_INSTANCE_ID NAVI_INFO_INSTANCE_ID_0B","Адреса телефонных служб на шине","Addresses of the phone services on the bus","Неверный номер = служба не найдётся","A wrong number = the service is not found",0,1,0,5],
+[13,"DATACOM_INTERFACE DATACOM_TRANSFER CONNECTIVITY_SYSTEM_VER HDD_ACCESS_VIA_ETHERNET","Связь с телефонным блоком и доступ к диску по сети","Link to the phone unit and access to the disk by network","Завод с Combox меняет все четыре. Без настоящего Combox не трогать","The factory changes all four with a Combox. Leave them without a real one",0,1,1,4],
+[13,"HFP_AUDIO_PROFILE","Настройка звука громкой связи","Sound setting of the hands-free call","Есть не в каждом поколении","Not in every generation",0,0,0,1],
+[14,"ASSIST ASSIST_INITIALIZATION","BMW Assist целиком","BMW Assist as a whole","Без него остальные пункты Assist не видны","Without it the other Assist items are not visible",0,0,2,2],
+[14,"ASSIST_ECALL ASSIST_BCALL ASSIST_SERVREQ ASSIST_HOTLINE ASSIST_AUTOMATIC_SERVREQ ASSIST_AKD ASSIST_MY_INFO ASSIST_VI_PLUS ASSIST_REMOTE_HVAC ASSIST_REMOTE_HORNLIGHT ASSIST_REMOTE_DOORLOCK ASSIST_FCD ASSIST_AKD_SHOW_READ ASSIST_ECALL_CALL_HANGUP ASSIST_VEHICLEFINDER_SHOW ASSIST_SVR_SHOW","Службы Assist: экстренный вызов, помощь, поиск машины, удалённое открытие","Assist services: emergency call, breakdown help, car finder, remote opening","Нужны телефонный модуль и договор. Настоящего экстренного вызова кодирование не добавит","Needs a phone module and a contract. Coding does not give you a real emergency call",0,0,16,16],
+[14,"CONTACT_NUMBERS_BT CONTACT_NUMBERS_BCALL_0B CONTACT_NUMBERS_DEALER CONTACT_NUM_HOTLINE_0B","Номера BMW в контактах","BMW numbers in the contacts","","",0,0,4,4],
+[14,"GPS_FROM_NAVI","Координаты для служб берутся из навигации","Coordinates for the services come from the navigation","","",1,0,1,1],
+[14,"SPEECH_2_TEXT","Диктовка текста","Dictation","Нужен сервер BMW","Needs a BMW server",0,0,0,1],
+[14,"RSE_SERVICE_MESSAGES","Служебные сообщения сзади","Service messages in the rear","","",0,0,0,1],
+[14,"ONLINE_BROWSER_C0D ONLINE_BROWSER_LIVE ONLINE_SERVICES ONLINE_SERVICES_GLS","BMW Online, BMW Live и браузер","BMW Online, BMW Live and the browser","Нужны связь и серверы BMW","Needs a connection and BMW servers",0,0,3,4],
+[14,"ONLINE_CONFIG_TABLE_INDEX ONLINE_DAR_INDEX_03 DPAS_INDEX CONFIG_INDEX","Номера таблиц для серверов по странам","Numbers of the server tables by country","","",0,0,0,4],
+[14,"STARTUP","Смысл не установлен","Meaning not identified","Не трогать","Leave it",0,1,0,1],
+[14,"TELEX TDA_ASC_STATUS_CIC TDA_MSC_STATUS_CIC TDA_TDC_STATUS_CIC TDA_BDA_STATUS_CIC TDA_HLC_STATUS_CIC TDA_DEACTIVATE_STATUS_CIC","TeleServices: вызов сервиса, удалённая диагностика","TeleServices: service call, remote diagnosis","","",0,0,1,7],
+[14,"TDA_ATM_ACTIVE_CIC_0C TDA_ATM_START_TIME TDA_ATM_INTERVAL TDA_ATM_CALL_ID TDA_CFG_IND_PDM_GR_NBR TDA_CFG_SER_ERR_SINK_CIC TDA_CFG_AUTO_TRIG_CIC_0C TDA_CFG_VEHICLE_SER TDA_CFG_CUST_MOBILE_CIC TDA_CFG_HLC_DATA TDA_CFG_LEVEL3 TDA_CFG_BDA_REMOTE_HELP TDA_TSR_INSTANCE_ID_C0D","Внутренние настройки TeleServices","Internal settings of TeleServices","Без TELEX не важны","Do not matter without TELEX",0,0,1,13],
+[14,"LCP_ECHO_REQUEST INTERVAL_LCP_ECHO_REQUEST FEATURE_DISPLAY","Проверка связи и показ возможностей","Check of the connection and display of features","","",0,0,0,3],
+[15,"BAUREIHE_CIC BAUART_CIC PRODUKTLINIE TYP_LENKUNG ZYLINDER_ZAHL ANTRIEB","Какая это машина: серия, кузов, сторона руля, число цилиндров, привод","What car it is: series, body, steering side, cylinders, driven wheels","Должно совпадать с машиной","Must match the car",0,1,3,6],
+[15,"COUNTRY","Страна","Country","ece = Европа, для Турции отдельного значения нет","ece = Europe, there is no value of its own for Turkey",0,0,1,1],
+[15,"MODELL_CIC","Марка: BMW, MINI, Rolls-Royce","Brand: BMW, MINI, Rolls-Royce","","",0,0,0,1],
+[15,"DEFAULT_WEG_EINHEIT DEFAULT_DRUCK_EINHEIT DEFAULT_TEMPERATUR DEFAULT_DATUM DEFAULT_ZEIT_EINHEIT EINSTELLUNG_MEILEN","Единицы и форматы после сброса","Units and formats after a reset","Потом их всё равно выбирают в меню","Can be changed in the menu afterwards",0,0,6,6],
+[15,"EINHEITEN_WEGSTRECKE_3","Выбор единиц расстояния","Choice of the units of distance","km_only убирает мили из меню","km_only removes miles from the menu",0,0,1,1],
+[15,"EINHEITEN_MASTER","Какой блок хранит единицы","Which unit stores the units","Не трогать: единицы могут разойтись с приборкой","Leave it: the units may differ from the cluster",0,1,0,1],
+[15,"PIA_MMI","Меню профилей ключей","Menu of the key profiles","pia_menue = меню есть, kein_pia_menue = нет","pia_menue = menu shown, kein_pia_menue = not shown",0,0,1,1],
+[15,"PIA_RESERVED PIA_PORTIERUNGSMASTER PIA_RUECKSETZEN_DEFAULT KOPIEREN_VON_PROFILEN PORTIERUNG TEMPORAERER_PROFILWECHSEL PERMANENTER_PROFILWECHSEL","Части профилей: перенос, копирование, сброс","Parts of the profiles: transfer, copy, reset","Видны только с PIA_MMI","Visible only with PIA_MMI",0,0,0,7],
+[15,"SOFTWARE_UPDATE_MANAGER SW_UPDATE_ASSISTANT","Помощники обновления","Update assistants","","",0,0,1,2],
+[15,"SHUTDOWN_DELAY_TIMER_1 SHUTDOWN_DELAY_TIMER_2 SLEEPDELAY_CLAMP30B_MIN_2 SLEEPDELAY_TIMERVALUE_2","Через сколько CIC выключается и засыпает","After what time the CIC switches off and goes to sleep","Не трогать: ошибка разряжает аккумулятор","Leave it: a mistake drains the battery",0,1,0,4],
+[15,"BEHANDLUNG_2S_TIMER RUEKO_PU_0308 L4_L6_KOMMUNIKATIONSSCHLT L6_ZBE_ARBITRATOR","Совместимость с блоками и джойстиком","Compatibility with units and the controller","Не трогать","Leave it",0,1,1,4],
+[15,"EXTERNER_MOST EXTERNE_MOST_DIAG","Внешняя оптическая шина и её проверка","External optical bus and its check","Проверку завод включает, когда на шине есть другие блоки","Factory: the check is on when other units are on the bus",0,0,0,2],
+[15,"DUMPER_LEVEL","Подробность внутреннего журнала","Detail of the internal log","Только для отладки","For debugging only",0,0,0,1],
+[15,"ASD_CIC","Звук мотора через колонки","Engine sound through the speakers","Только в новых поколениях","Only in newer generations",1,0,0,1],
+[16,"DAC A4A_LEGAL_DISCLAIMER EFF_DYN_SAILING GATEWAYTABLE FAS_INSZENIERUNG GEZIELTES_ANLEUCHTEN PERSONEN_WARNUNG HIST_Y_SCALE_STEP_1 HIST_Y_SCALE_STEP_2 HIST_Y_SCALE_STEP_3 HIST_Y_SCALE_STEP_4 HIST_Y_SCALE_STEP_5 HIST_Y_SCALE_STEP_6 CBS_MOBIGUAR_LIFELONG VANITY_DIALLING_EIN_AUS TIMESTAMP_DISPLAY ZBE_LOW SWT_ARABIC","Более поздние функции","Later functions","Есть только в новом описании C1A. На CIC старого поколения менять бесполезно","Only in the newer description C1A. Useless on an older CIC",0,0,4,18]
+];
+  var G=[[0,"Car, menu and on-board computer","Машина, меню и бортовой компьютер"],[1,"Video while driving","Видео на ходу"],[2,"Navigation","Навигация"],[3,"Voice","Голос"],[4,"Music, USB and video","Музыка, USB и видео"],[5,"BMW Apps and head-up display","Приложения BMW и проекция"],[6,"Parking and cameras","Парковка и камеры"],[7,"Assistants and chassis","Ассистенты и шасси"],[8,"Climate","Климат"],[9,"Buttons 1 to 8","Кнопки 1–8"],[10,"Sound","Звук"],[11,"Radio","Радио"],[12,"Traffic","Пробки и дорожные сообщения"],[13,"Phone and Bluetooth","Телефон и Bluetooth"],[14,"BMW online services and calls","Онлайн и вызовы BMW"],[15,"System","Система"],[16,"Only in the newer description C1A","Есть только в новом описании C1A"]];
+  var h=document.documentElement,b=document.querySelectorAll('[data-set]'),$=function(i){return document.getElementById(i)},q=$('q'),t=$('t'),e=$('e');
+  function el(tag,cls,s){var x=document.createElement(tag);if(cls)x.className=cls;x.textContent=s;return x}
+  function draw(){
+    var ru=h.lang==='ru',s=q.value.trim().toLowerCase().split(/\s+/),k=t.value,n=0,last=-1,box=$('list');box.textContent='';
+    P.forEach(function(p){
+      if(k!==''&&p[0]!==+k)return;var a=(p[1]+' '+p[ru?2:3]+' '+p[ru?4:5]).toLowerCase();
+      if(!s.every(function(w){return a.indexOf(w)>=0}))return;
+      if(p[0]!==last){last=p[0];box.append(el('h3','',G[last][ru?2:1]))}
+      n+=p[9];var x=el('div','i','');p[1].split(' ').forEach(function(c){x.append(el('code','',c))});
+      x.append(el('p','',(p[6]?'≈ ':'')+p[ru?2:3]));if(p[ru?4:5])x.append(el('p',p[7]?'s w':'s',p[ru?4:5]));
+      x.append(el('p','s',(ru?'Читает программа экрана: ':'Read by the screen program: ')+(p[8]===p[9]?(ru?'да':'yes'):p[8]===0?(ru?'нет':'no'):p[8]+(ru?' из ':' of ')+p[9])));box.append(x)});
+    $('n').textContent=(ru?'Пунктов: ':'Items: ')+n;
+  }
+  function set(l){h.lang=l;b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.set===l)});
+    var ru=l==='ru',v=t.value;q.placeholder=ru?'Название или слово, например USB':'Name or word, for example USB';
+    t.textContent='';t.append(new Option(ru?'Все группы':'All groups',''));G.forEach(function(x){t.append(new Option(x[ru?2:1],x[0]))});t.value=v;draw()}
+  b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.set);try{localStorage.setItem('lang',x.dataset.set)}catch(e){}})});
+  q.addEventListener('input',draw);t.addEventListener('change',draw);if(e)e.addEventListener('change',draw);
+  var l;try{l=localStorage.getItem('lang')}catch(x){}
+  if(!l)l=(navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en';
+  set(l==='ru'?'ru':'en');
+})();
+</script>
+</body>
+</html>

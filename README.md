@@ -98,6 +98,10 @@ We are open to cooperation. We do not publish the source code, but if you would 
 
 [Audio pages of the CIC](https://maseg535.github.io/eseries-cic-plugins-project/cic-audio-pages/): tree of the 301 radio and multimedia pages, what each is for and which coding belongs to it, with search.
 
+[Coding of the CIC](https://maseg535.github.io/eseries-cic-plugins-project/cic-coding/): all 590 coding items in plain words, with search, and what a retrofit needs.
+
+[The CIC and the CAN bus](https://maseg535.github.io/eseries-cic-plugins-project/cic-can/): which 120 CAN messages the CIC reads from the car and which 53 it can send.
+
 ## Our other public projects
 
 - [S3-based-ethernet-adapter-for-Harman-mmis](https://github.com/Maseg535/S3-based-ethernet-adapter-for-Harman-mmis): USB network adapter for the CIC on an ESP32-S3, with Wi-Fi and a console over Bluetooth LE. Firmware files, experimental
@@ -208,6 +212,10 @@ MAP_STYLE
 [Поколения iDrive](https://maseg535.github.io/eseries-cic-plugins-project/idrive-versions/): у какого головного устройства BMW какой интерфейс, ID1–ID9, от E65 до Panoramic iDrive, со схемой каждого меню.
 
 [Аудиостраницы CIC](https://maseg535.github.io/eseries-cic-plugins-project/cic-audio-pages/): дерево из 301 страницы радио и мультимедиа, для чего каждая и какая кодировка к ней относится, с поиском.
+
+[Кодирование CIC](https://maseg535.github.io/eseries-cic-plugins-project/cic-coding/): все 590 пунктов простыми словами, с поиском, и что менять при дооснащении.
+
+[CIC и шина CAN](https://maseg535.github.io/eseries-cic-plugins-project/cic-can/): какие 120 сообщений CAN блок CIC читает из машины и какие 53 умеет посылать.
 
 ## Другие наши открытые проекты
 
