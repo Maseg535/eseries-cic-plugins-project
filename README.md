@@ -127,7 +127,7 @@ We are open to cooperation. We do not publish the source code, but if you would 
 
 ## Please note
 
-This is a hobby project. It is not made, approved or supported by BMW, Google, Yandex or any other company named here; all names belong to their owners. Free for personal, non-commercial use. The licences of the parts of others are in the folder `LICENCES` of each package.
+This is a hobby project. It is not made, approved or supported by BMW, Google, Yandex or any other company named here; all names belong to their owners. Free for personal, non-commercial use; please link to this project instead of uploading the packages elsewhere. Full terms: [LICENSE](LICENSE). The licences of the parts of others are in the folder `LICENCES` of each package.
 
 The packages hold no BMW firmware, no map data, no activation codes and no Android Auto certificate, and we will not help to get them.
 
@@ -258,7 +258,7 @@ MAP_STYLE
 
 ## Важно
 
-Это любительский проект. Он не создан, не одобрен и не поддерживается BMW, Google, Яндексом и другими упомянутыми компаниями; все названия принадлежат их владельцам. Бесплатно для личного некоммерческого использования. Лицензии чужих частей лежат в папке `LICENCES` каждой сборки.
+Это любительский проект. Он не создан, не одобрен и не поддерживается BMW, Google, Яндексом и другими упомянутыми компаниями; все названия принадлежат их владельцам. Бесплатно для личного некоммерческого использования; сборки не перевыкладывайте, давайте ссылку на проект. Полные условия: [LICENSE](LICENSE). Лицензии чужих частей лежат в папке `LICENCES` каждой сборки.
 
 В сборках нет прошивок BMW, данных карт, кодов активации и сертификата Android Auto, и с их получением мы не помогаем.
 
