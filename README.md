@@ -133,6 +133,22 @@ The packages hold no BMW firmware, no map data, no activation codes and no Andro
 
 **Origin.** Our Android Auto was written separately. It is not a version or a modification of [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) by josemalm32, and the packages contain none of its code. We studied that project and learnt facts about the CIC from it, such as key numbers and the order in which the decoder is set up. Thanks to its author. AAPlugin has its own licence, PolyForm Noncommercial. The projects are not connected.
 
+## Other builds and the limits of the CIC
+
+We have not tested our packages together with other builds or plugins for the CIC, and we do not plan to: we do not have the means for it. We cannot say whether our package works beside another one, or the other one beside ours. Two builds can change the same files and spoil each other.
+
+- **Use one build at a time.** Take the other one out first, in the way its author describes. Our uninstall stick removes only our own parts.
+- On its own, our package should work on the firmware named above. Any other firmware is not tested.
+- If you report a fault, tell us what else is installed.
+
+**The CIC is an old head unit, not a tablet.** It was not made for heavy moving graphics or for programs that work with a lot of data all the time, and not for a processor under full load for hours. That goes for our Android Auto as well. Our programs do not see how hot the hardware gets and cannot slow down because of it.
+
+The CIC runs on QNX, a real-time system: its own programs must answer in time. If a plugin takes too much of the processor, the stock functions become slow, sound and picture can break off, and the CIC can restart by itself.
+
+**What we do about it.** Our pages and the programs started with the CIC count failed starts. After several in a row the part concerned stays off, so that the CIC does not restart again and again. This is no protection against heat, load or every fault.
+
+If the CIC becomes slow, restarts or gets unusually hot, stop using the plugins and take them out. Be sensible and careful: software that is not from the maker can put the head unit out of order, for a time or for good.
+
 ---
 
 # По-русски
@@ -263,3 +279,19 @@ MAP_STYLE
 В сборках нет прошивок BMW, данных карт, кодов активации и сертификата Android Auto, и с их получением мы не помогаем.
 
 **Происхождение.** Наш Android Auto написан отдельно. Это не версия и не переделка [AAPlugin](https://github.com/josemalm32/bmw-cic-androidauto) (josemalm32), и кода из него в сборках нет. Мы изучали этот проект и взяли из него факты о работе CIC, например номера клавиш и порядок настройки декодера. Спасибо автору. AAPlugin распространяется по своей лицензии, PolyForm Noncommercial, проекты между собой не связаны.
+
+## Другие сборки и возможности CIC
+
+Мы не проверяли наши сборки вместе с другими сборками и плагинами для CIC и не планируем: у нас нет для этого ресурсов. Мы не можем сказать, будет ли наша сборка работать рядом с чужой, а чужая рядом с нашей. Две сборки могут менять одни и те же файлы и испортить друг друга.
+
+- **Ставь только одну сборку.** Другую сначала удали так, как описал её автор. Наша флешка удаления убирает только наши части.
+- Сама по себе наша сборка должна работать на прошивках, названных выше. Остальные прошивки не проверены.
+- Если сообщаешь о проблеме, напиши, что ещё установлено.
+
+**CIC — старое головное устройство, а не планшет.** Он не рассчитан на тяжёлую динамичную графику, на программы, которые постоянно обрабатывают много данных, и на часы работы с полностью загруженным процессором. К нашему Android Auto это тоже относится. Наши программы не видят, насколько нагрелось устройство, и не могут из-за этого снизить нагрузку.
+
+CIC работает на QNX, это система реального времени: её собственные программы должны отвечать вовремя. Если плагин забирает слишком много процессора, штатные функции тормозят, звук и картинка могут прерываться, а CIC может сам перезагрузиться.
+
+**Что делаем мы.** Наши страницы и программы, которые запускаются вместе с CIC, считают неудачные запуски. После нескольких подряд сбойная часть больше не включается, чтобы CIC не перезагружался снова и снова. От перегрева, высокой нагрузки и любых других сбоев это не защищает.
+
+Если CIC стал тормозить, перезагружаться или необычно сильно греться, перестань пользоваться плагинами и удали их. Будь рассудителен и осторожен: стороннее ПО может вывести головное устройство из строя, на время или навсегда.
